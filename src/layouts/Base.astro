@@ -80,19 +80,14 @@ const nav = [
     </header>
     <main id="main"><slot /></main>
     <footer id="contact" data-scene="dawn" data-depth="0">
-      <div class="wrap foot">
-        <div class="ask">
-          <h2>Have a hard problem?</h2>
-          <p>A project, an internship or just a question: write to me.</p>
-        </div>
-        <div class="glass">
+      <div class="shelf">
+        <div class="wrap">
           <div class="direct">
-            <h3>Email me</h3>
+            <h2>Have a hard problem?<br />Write to me.</h2>
             <p class="links">
               <a class="mail" href="mailto:yassinejemmali45@gmail.com">yassinejemmali45@gmail.com</a>
               <button class="copy-mail" type="button" hidden>Copy</button>
             </p>
-            <h3>Find me on</h3>
             <ul class="links">
               {[
                 ['GitHub', 'https://github.com/Yassinecoder06', siGithub.path],
@@ -108,8 +103,8 @@ const nav = [
             <p role="status" hidden>Your mail app should open with the message ready. Nothing opened? <a target="_blank" rel="noopener">Use Gmail in the browser</a></p>
           </form>
         </div>
-        <p class="end"><span>© 2026 Yassine Jemmali</span><a href="/Yassine_Jemmali_CV.pdf" download>Get my CV</a><a href="#top">Back to top</a></p>
       </div>
+      <p class="wrap end"><span>© 2026 Yassine Jemmali</span><a href="/Yassine_Jemmali_CV.pdf" download>Get my CV</a><a href="#top">Back to top</a></p>
     </footer>
   </body>
 </html>
@@ -216,20 +211,15 @@ const nav = [
   nav a[aria-current] { background-size: 100% 2px; }
   nav a:hover { color: var(--text); background-size: 100% 2px; }
 
-  /* Contact: title in the sky, the skyline left free, one sheet of glass over the city. */
-  footer { position: relative; color: #fff; }
-  footer::before { content: ''; position: absolute; z-index: -1; inset: -22svh 0 0; background: linear-gradient(rgb(16 32 64 / 0.9) 30%, transparent 62%, rgb(10 20 40 / 0.78) 97%); mask-image: linear-gradient(transparent, #000 30%); }
-  .foot { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; padding-block: clamp(4.75rem, 12vh, 8rem) 1.25rem; }
-  .ask { display: grid; gap: 0.9rem; text-align: center; }
-  footer h2 { font-size: clamp(2.6rem, 5.4vw, 4.8rem); color: #fff; }
-  .ask p { font-size: clamp(1.05rem, 1.5vw, 1.3rem); }
-  .glass { align-self: end; margin-top: clamp(1.5rem, 22vh - 3rem, 12rem); width: min(100%, 64rem); display: grid; grid-template-columns: 1.12fr 1fr; border: 1px solid rgb(255 255 255 / 0.22); border-radius: 1.75rem; background: rgb(12 27 54 / 0.62); backdrop-filter: blur(22px); }
-  .glass > * { padding: clamp(1.4rem, 2.6vw, 2.25rem); }
-  .direct { display: grid; align-content: center; gap: 0.8rem; border-right: 1px solid rgb(255 255 255 / 0.16); }
-  .direct h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; color: #d3dfea; }
-  .direct ul { margin-bottom: 0; }
+  /* Contact: a sheet of glass hangs from the menu, the city stays free below it. */
+  footer { position: relative; scroll-margin-top: -4rem; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; color: #fff; }
+  footer::before { content: ''; position: absolute; z-index: -1; inset: auto 0 0; height: 12rem; background: linear-gradient(transparent, rgb(10 20 40 / 0.85) 75%); }
+  .shelf { position: relative; padding-block: 5.5rem 1.75rem; border-bottom: 1px solid rgb(132 203 220 / 0.3); }
+  .shelf::before { content: ''; position: absolute; z-index: -1; inset: -7rem 0 0; background: rgb(13 24 40 / 0.7); backdrop-filter: blur(18px); mask-image: linear-gradient(transparent, #000 7rem); }
+  .shelf .wrap { display: grid; grid-template-columns: 1.12fr 1fr; gap: var(--gap); }
+  .direct { display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; }
+  footer h2 { font-size: clamp(2.2rem, 4vw, 3.5rem); color: #fff; margin-bottom: 0.4rem; }
   .direct .links { align-items: center; gap: 0.6rem; }
-  .direct p { margin-bottom: 1.2rem; }
   .mail { font-size: clamp(1.1rem, 1.5vw, 1.25rem); font-weight: 650; color: #fff; overflow-wrap: anywhere; }
   .copy-mail, .site { font: inherit; font-weight: 600; cursor: pointer; border: 0; border-radius: 99px; color: #fff; background: rgb(255 255 255 / 0.14); transition: background 0.25s, color 0.25s; }
   .copy-mail { padding: 0.35rem 0.95rem; }
@@ -240,14 +230,15 @@ const nav = [
   label { display: grid; gap: 0.35rem; font-weight: 600; }
   input, textarea { font: inherit; font-weight: 450; width: 100%; padding: 0.65rem 0.9rem; border: 1px solid rgb(255 255 255 / 0.5); border-radius: 0.75rem; background: rgb(255 255 255 / 0.08); color: #fff; resize: vertical; }
   form .button { border: 0; font: inherit; font-weight: 650; cursor: pointer; text-align: center; }
-  .end { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 2rem; margin-top: 1.25rem; font-size: 0.95rem; }
+  .end { display: flex; flex-wrap: wrap; gap: 0.4rem 1.75rem; max-width: none; padding-block: 3rem 1.25rem; font-size: 0.95rem; }
+  .end span { margin-right: auto; }
   .end a { color: #fff; }
   @media (max-width: 430px) { nav { font-size: 0.8rem; gap: 0.6rem; } }
   @media (max-width: 375px) { nav { font-size: 0.72rem; gap: 0.45rem; } .name { font-size: 1.2rem; } }
   @media (max-width: 340px) { nav { gap: 0.3rem; } .name { font-size: 1.05rem; } }
   @media (max-width: 900px) {
     .water::before { background: linear-gradient(transparent 10%, rgb(13 20 27 / 0.8) 55%); }
-    .glass { grid-template-columns: minmax(0, 1fr); margin-top: 3rem; }
-    .direct { border-right: 0; border-bottom: 1px solid rgb(255 255 255 / 0.16); }
+    .shelf .wrap { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .end { padding-top: 13rem; }
   }
 </style>
