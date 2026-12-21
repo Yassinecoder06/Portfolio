@@ -1,6 +1,7 @@
 import type { Step } from '../components/Line.astro';
 import cim from '../assets/cim-site.jpg';
 import insat from '../assets/insat.jpg';
+import mentor from '../assets/orange-ai-hackathon.jpg';
 import logo from '../assets/smart-capex-logo.svg';
 
 export const journey: { year: string; steps: Step[] }[] = [
@@ -16,8 +17,8 @@ export const journey: { year: string; steps: Step[] }[] = [
   {
     year: '2025',
     steps: [
-      { when: 'Before B-Tech', kind: 'branch', title: 'Hockey', text: 'Two AI players that learn by evolution (NEAT), playing against each other.', href: 'https://github.com/Yassinecoder06/Hockey' },
-      { when: 'Early 2025', kind: 'main', title: 'B-Tech 25', result: 'Honorable mention', text: 'WanderSphere, a travel planning app in Flutter with an AI guide.', href: 'https://github.com/Yassinecoder06/B_Tech-25' },
+      { when: 'Jul 2025', kind: 'branch', title: 'Hockey', text: 'Two AI players that learn by evolution (NEAT), playing against each other.', href: 'https://github.com/Yassinecoder06/Hockey' },
+      { when: '2025', kind: 'main', title: 'B-Tech 25', result: 'Honorable mention', text: 'WanderSphere, a travel planning app in Flutter with an AI guide.', href: 'https://github.com/Yassinecoder06/B_Tech-25' },
       { when: '12 – 14 Sep', kind: 'main', title: 'Seneca Hacks', text: 'NutriFit, a fitness and nutrition app built in 48 hours at INSAT.', href: '#nutrifit' },
       { when: '26 Nov 2025', kind: 'main', title: 'Hack For Good 4.0', result: '1st place', text: 'We classified how someone drives by combining the car’s own OBD-II signals with computer vision.', href: '#hack-for-good' },
     ],
@@ -73,5 +74,5 @@ export const experience = [
   { org: 'INSAT', image: insat, alt: 'The INSAT building in Tunis', role: 'Software engineering student', when: 'Sep 2024 – now', points: ['Entered after a Baccalauréat in Mathematics with 18.62 out of 20, ranked 152nd in Tunisia', 'Two finals in a row at the hackathons of Junior Entreprise INSAT', 'Competitive programming, security contests and side projects all along'], tags: ['Algorithms', 'Software design', 'Machine learning'] },
   { org: 'CIM INSAT', image: cim, alt: 'The CIM website, with a 3D bike in separate parts', role: 'Club website', when: 'Aug 2026', points: ['Built the public site of the INSAT maintenance club', 'A 3D bike takes itself apart as you scroll'], tags: ['Web', '3D', 'Vercel'], href: 'https://cim-insat.vercel.app' },
   { org: 'Orange Digital Center', logo, alt: 'Orange Smart CapEx logo', role: 'AI intern', when: 'Jul 2026 – Dec 2026', points: ['Worked on Smart CapEx, a platform that helps Orange Tunisia decide where to invest in its mobile network', 'Learned the telecom field beside Orange’s own teams', 'Pitched it with the team to more than 200 people and won the national final'], tags: ['Forecasting', 'Optimisation', 'AI agents', 'Docker'], href: '#smart-capex' },
-  { org: 'Orange AI Hackathon', flow: [['Network quality', 'Complaints', 'Churn'], ['Amazon S3'], ['Models on Amazon EC2'], ['Who to help first']], role: 'AI mentor', when: '13 – 16 Dec 2026', points: ['Explained the challenge to more than 30 teams and helped them through it', 'Took part in the technical evaluation', 'The problem: link network quality, complaints and churn to decide which customers to help first', 'Teams built on AWS: data on Amazon S3, CPU and GPU machines on EC2'], tags: ['Mentoring', 'AWS', 'Amazon S3', 'Amazon EC2', 'Machine learning'] },
+  { org: 'Orange AI Hackathon', image: mentor, alt: 'The stage screen of the Orange AI Hackathon: AI for Telecom Innovation, with the Orange Digital Center, IEEE Tunisia Section and AWS logos', role: 'AI mentor', when: '13 – 16 Dec 2026', points: ['Explained the challenge to more than 30 teams and helped them through it', 'Took part in the technical evaluation', 'The problem: link network quality, complaints and churn to decide which customers to help first', 'Teams built on AWS: data on Amazon S3, CPU and GPU machines on EC2'], tags: ['Mentoring', 'AWS', 'Amazon S3', 'Amazon EC2', 'Machine learning'] },
 ];

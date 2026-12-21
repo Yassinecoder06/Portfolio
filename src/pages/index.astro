@@ -60,6 +60,7 @@ const tools = [
       <div class="links">
         <a class="button" href="#projects">View my work</a>
         <a class="button quiet" href="#contact">Contact me</a>
+        <a class="button quiet" href="/Yassine_Jemmali_CV.pdf" download>Get my CV</a>
         <a class="icon" href="https://github.com/Yassinecoder06" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d={icons.siGithub.path} /></svg></a>
         <a class="icon" href="https://codeforces.com/profile/Yassine_Jemmali" aria-label="Codeforces"><svg viewBox="0 0 24 24"><path d={icons.siCodeforces.path} /></svg></a>
         <a class="icon" href="https://www.facebook.com/yassine.jemmali.39/" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d={icons.siFacebook.path} /></svg></a>
@@ -98,8 +99,7 @@ const tools = [
       {experience.map((e, i) => (
         <li class="card" style={`--i:${i}`}>
           <div class="shot">
-            {e.flow ? <Flow rows={e.flow} label="The challenge" />
-              : e.logo ? <img src={e.logo.src} width={e.logo.width} height={e.logo.height} alt={e.alt} loading="lazy" class="logo" />
+            {e.logo ? <img src={e.logo.src} width={e.logo.width} height={e.logo.height} alt={e.alt} loading="lazy" class="logo" />
               : <Image src={e.image} alt={e.alt!} widths={[480, 800, 1200]} sizes="(max-width: 900px) 92vw, 515px" />}
           </div>
           <div class="role">

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Yassine Jemmali, CV</title>
+<!-- Source of public/Yassine_Jemmali_CV.pdf. After an edit: npm run cv -->
+<style>
+  @font-face { font-family: Geist; src: url(../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2); font-weight: 100 900; }
+  @page { size: A4; margin: 10.5mm 14mm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font: 9.1pt/1.36 Geist, sans-serif; color: #1a2228; font-variant-ligatures: none; }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-size: 22pt; line-height: 1.1; letter-spacing: -0.02em; }
+  .title { font-size: 10.5pt; font-weight: 600; color: #17687a; }
+  .contact { margin-top: 1mm; }
+  .contact a { color: #17687a; }
+  .intro { margin-top: 1.6mm; }
+  h2 { font-size: 10.5pt; color: #17687a; border-bottom: 0.7pt solid #9fc3cc; margin: 2.7mm 0 1.2mm; }
+  .row { display: flex; justify-content: space-between; gap: 6mm; margin-top: 1.1mm; }
+  .row span:last-child { white-space: nowrap; color: #4b5a63; }
+  h3 { display: inline; font-size: inherit; }
+  ul { padding-left: 4mm; }
+  li::marker { color: #17687a; }
+</style>
+</head>
+<body>
+<h1>Yassine Jemmali</h1>
+<p class="title">Software engineering student, AI and systems</p>
+<p class="contact">Tunis, Tunisia | <a href="mailto:yassinejemmali45@gmail.com">yassinejemmali45@gmail.com</a> | <a href="https://yassinejemmali.me">yassinejemmali.me</a> | <a href="https://github.com/Yassinecoder06">github.com/Yassinecoder06</a></p>
+<p class="intro">I build complete AI systems, from data and models to an app people can use. Winner of the Orange Summer Challenge in Tunisia, with an AI internship at Orange Digital Center and more than 400 problems solved on Codeforces.</p>
+
+<h2>Education</h2>
+<div class="row"><span><h3>INSAT, National Institute of Applied Science and Technology</h3>, Software Engineering, Tunis</span><span>Sep 2024 – Present</span></div>
+<div class="row"><span><h3>Baccalaureate in Mathematics</h3>, 18.62 out of 20, ranked 152nd in Tunisia</span><span>2024</span></div>
+
+<h2>Experience</h2>
+<div class="row"><span><h3>AI Intern</h3>, Orange Digital Center, Tunis</span><span>Jul 2026 – Dec 2026</span></div>
+<ul>
+  <li>Worked in a team of seven on Smart CapEx, which helps Orange Tunisia decide where to invest in its network.</li>
+  <li>The platform joins network data, 2D and 3D maps, traffic forecasts, a radio simulation and an investment optimiser, with a local AI agent that explains each choice.</li>
+  <li>Pitched it with the team to more than 200 people and won the Orange Summer Challenge in Tunisia.</li>
+</ul>
+<div class="row"><span><h3>AI Mentor</h3>, Orange AI Hackathon</span><span>Dec 2026</span></div>
+<ul>
+  <li>Explained the challenge to more than 30 teams, helped them through it and took part in the technical evaluation.</li>
+  <li>Teams linked network quality, complaints and churn, with data on Amazon S3 and models on Amazon EC2.</li>
+</ul>
+
+<h2>Projects</h2>
+<div class="row"><span><h3>PiCare</h3>, hospital ward system that keeps working offline | Raspberry Pi, MQTT over TLS, Python</span><span>Oct 2026</span></div>
+<ul>
+  <li>The bedside device keeps each patient call when the network fails, then sends it. Every suggestion shows its reasons.</li>
+</ul>
+<div class="row"><span><h3>SignePourMoi</h3>, French to French Sign Language, signed by a 3D avatar | PyTorch, computer vision</span><span>Nov 2026</span></div>
+<ul>
+  <li>Built our own corpus of about 37,600 sentences (93 hours) from public briefings with an interpreter on screen.</li>
+  <li>Trained a transformer that writes motion tokens, a model that predicts pauses, and refiners for hands and face.</li>
+</ul>
+<div class="row"><span><h3>Factory energy intelligence</h3> | MQTT, Nginx, OCR, language models, digital twin</span><span>May 2026</span></div>
+<ul>
+  <li>Joined live sensors, photographed invoices and reports into one energy model that finds wasted heat.</li>
+</ul>
+<div class="row"><span><h3>Driving style recognition</h3> | PyTorch, OBD-II, computer vision</span><span>Nov 2025</span></div>
+<ul>
+  <li>Classified calm, normal and aggressive driving by combining the car’s own signals with what a camera sees.</li>
+</ul>
+<div class="row"><span><h3>IA Companion</h3>, a box that teaches science | Raspberry Pi, Whisper, Ollama, Piper, Unreal Engine</span><span>Apr 2026</span></div>
+<ul>
+  <li>Sensors in the box move a 3D scene, and learners ask questions out loud. All its AI models are open and can run locally.</li>
+</ul>
+<div class="row"><span><h3>Company text classifier</h3>, GODS 5.0 | FinBERT, TF-IDF, CatBoost, stacking</span><span>Feb 2026</span></div>
+<ul>
+  <li>Sorted company texts by environment, social and governance topic. Later improved to a score equivalent to 3rd place.</li>
+</ul>
+<div class="row"><span><h3>Local Coder MCP</h3> | TypeScript, Model Context Protocol</span><span>Nov 2026</span></div>
+<ul>
+  <li>Turns any AI chat into a coding agent that works on your own machine and must show proof before it says a task is done.</li>
+</ul>
+
+<h2>Awards and competitions</h2>
+<div class="row"><span><h3>1st place</h3>, Orange Summer Challenge Tunisia, now in the international phase (Smart CapEx)</span><span>Dec 2026</span></div>
+<div class="row"><span><h3>1st place</h3>, Hack For Good 4.0 (driving style recognition)</span><span>Nov 2025</span></div>
+<div class="row"><span><h3>3rd place</h3>, National Re-Tech Fusion 3.0 (factory energy intelligence)</span><span>May 2026</span></div>
+<div class="row"><span><h3>4th place</h3>, IA Éthique 360 (SignePourMoi)</span><span>Nov 2026</span></div>
+<div class="row"><span><h3>Finalist</h3>, HackCure (PiCare)</span><span>Oct 2026</span></div>
+<div class="row"><span><h3>9th of 399 teams</h3>, Securinets CTF Friendly, 186 security challenges solved</span><span>Sep 2026</span></div>
+<div class="row"><span><h3>Competitive programming</h3>, 2nd at Brain Games Expo, 5th at CodeQuest 3.0 and at Ruins Round</span><span>2025 – 2026</span></div>
+
+<h2>Skills</h2>
+<p><b>Languages:</b> Python, C++, TypeScript, JavaScript, Dart, SQL</p>
+<p><b>AI:</b> PyTorch, scikit-learn, OpenCV, Hugging Face, LangChain, Ollama, Qdrant, forecasting, embeddings, AI agents</p>
+<p><b>Software:</b> FastAPI, PostgreSQL, Supabase, React, Flutter, REST APIs, WebSockets</p>
+<p><b>Systems:</b> Linux, Docker, Nginx, GitHub Actions, Cloudflare, Prometheus, Grafana, Git, Raspberry Pi, MQTT, AWS (EC2, S3)</p>
+</body>
+</html>

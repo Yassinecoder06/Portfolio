@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node scripts/check.mjs"
+    "test": "node scripts/check.mjs",
+    "cv": "google-chrome --headless --allow-file-access-from-files --no-pdf-header-footer --print-to-pdf=public/Yassine_Jemmali_CV.pdf cv/cv.html"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
