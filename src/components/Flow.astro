@@ -5,7 +5,7 @@ const { rows, label } = Astro.props;
 const W = 480, H = 400, h = 44;
 const y = (r: number) => 14 + (r * (H - h - 28)) / (rows.length - 1);
 const x = (r: number, i: number) => ((i + 0.5) * W) / rows[r].length;
-const w = (r: number) => (rows[r].length === 1 ? 220 : 148);
+const w = (r: number) => (rows[r].length === 1 ? 220 : Math.min(148, W / rows[r].length - 12));
 const links = rows.slice(1).flatMap((row, r) => rows[r].flatMap((_, a) => row.map((_, b) => {
   const [x1, y1, x2, y2] = [x(r, a), y(r) + h, x(r + 1, b), y(r + 1)];
   return `M${x1} ${y1}C${x1} ${(y1 + y2) / 2} ${x2} ${(y1 + y2) / 2} ${x2} ${y2}`;

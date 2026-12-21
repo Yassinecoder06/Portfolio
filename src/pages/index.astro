@@ -9,13 +9,15 @@ import stage from '../assets/yassine-stage.jpg';
 import osc from '../assets/osc-award.jpg';
 import hfg from '../assets/hack-for-good.jpg';
 import nrtf from '../assets/nrtf-award.jpg';
+import desk from '../assets/art/desk.png';
+import terrace from '../assets/art/hero.png';
 import ctf from '../assets/ctf-award.jpg';
 
 const posters = await Promise.all(projects.map((p) => p.image && getImage({ src: p.image, format: 'webp', width: 1200 })));
 
 const facts = [
-  ['2', 'first places since November 2025'],
-  ['400', 'problems solved on Codeforces'],
+  ['3', 'hackathons won'],
+  ['400+', 'problems solved on Codeforces'],
   ['9th', 'of 399 teams at Securinets CTF'],
   ['152nd', 'in Tunisia, Bac Mathematics 2024'],
 ];
@@ -96,8 +98,9 @@ const tools = [
     <ol class="stack">
       {experience.map((e, i) => (
         <li class="card" style={`--i:${i}`}>
-          <p class="org">{e.org}</p>
+          <Image src={e.art} alt="" widths={[480, 800]} sizes="(max-width: 900px) 92vw, 460px" />
           <div>
+            <p class="org">{e.org}</p>
             <h3>{e.href ? <a href={e.href}>{e.role}</a> : e.role}</h3>
             <p class="mono">{e.when}</p>
             <ul class="points">{e.points.map((t) => <li>{t}</li>)}</ul>
@@ -161,6 +164,7 @@ const tools = [
     <div>
       <h2>Competitive programming</h2>
       <p>I started on Codeforces in the summer of 2025 out of curiosity, and it became a habit. In the 2025–26 season I competed with my team, Kabout_beloté. Each drop is a problem we solved.</p>
+      <Image class="scene" src={desk} alt="" widths={[480, 800]} sizes="(max-width: 900px) 92vw, 460px" />
     </div>
     <table class="card">
       <thead><tr><th scope="col">Contest</th><th scope="col">Solved</th><th scope="col">Result</th></tr></thead>
@@ -177,7 +181,10 @@ const tools = [
   </section>
 
   <section id="journey" class="section wrap">
-    <h2>The whole path, in order</h2>
+    <div class="banner">
+      <Image src={terrace} alt="" widths={[640, 1344]} sizes="(max-width: 1200px) 92vw, 1200px" />
+      <h2>The whole path, in order</h2>
+    </div>
     {journey.map(({ year, steps }, n) => (
       <details class="card" open={n === journey.length - 1}>
         <summary><span>{year}</span><small>{steps.length} steps</small></summary>
@@ -258,8 +265,10 @@ const tools = [
 
   /* Experience: each card slides over the one before */
   .stack { display: grid; gap: 1.5rem; }
-  .stack > li { position: sticky; top: calc(6rem + var(--i) * 1.1rem); display: grid; grid-template-columns: 15rem 1fr; gap: var(--gap); min-height: 19rem; padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--surface); }
-  .org { font-weight: 750; font-size: 1.7rem; line-height: 1.1; letter-spacing: -0.03em; color: var(--hue); }
+  .stack > li { position: sticky; top: calc(6rem + var(--i) * 1.1rem); display: grid; grid-template-columns: 0.75fr 1fr; min-height: 21rem; overflow: clip; background: var(--surface); }
+  .stack > li > div { padding: clamp(1.4rem, 3vw, 2.25rem); align-self: center; }
+  .stack img { width: 100%; height: 100%; object-fit: cover; mask-image: linear-gradient(90deg, #000 65%, transparent); }
+  .org { font-weight: 750; font-size: 1.15rem; margin-bottom: 0.3rem; color: var(--hue); }
   .stack h3 { font-size: 1.5rem; }
   .points { display: grid; gap: 0.5rem; margin-block: 1.1rem 1.3rem; list-style: disc; padding-left: 1.1rem; }
   .points li::marker { color: var(--hue); }
@@ -306,7 +315,13 @@ const tools = [
   .drops { display: inline-flex; flex-wrap: wrap; gap: 0.22rem; }
   .drops i { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--hue); }
 
+  .scene { width: 100%; margin-top: 1.75rem; border-radius: 1.25rem; }
+
   /* Journey */
+  .banner { position: relative; margin-bottom: 1rem; border-radius: 1.25rem; overflow: clip; }
+  .banner img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 45%; }
+  .banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(20deg, rgb(13 20 27 / 0.9) 12%, transparent 55%); }
+  .banner h2 { position: absolute; z-index: 1; left: clamp(1.25rem, 3vw, 2.25rem); bottom: clamp(1.25rem, 3vw, 2rem); max-width: 11ch; }
   details { margin-bottom: 1rem; }
   summary { display: flex; justify-content: space-between; align-items: baseline; padding: 1.2rem 1.5rem; cursor: pointer; font-weight: 700; font-size: 1.6rem; letter-spacing: -0.03em; }
   summary:hover span { color: var(--hue); }
@@ -323,7 +338,9 @@ const tools = [
     .facts div { flex-direction: column-reverse; align-items: start; gap: 0.1rem; border-radius: 1.25rem; padding: 0.8rem 1rem; }
     .proof, .contests, .slide, .tools { grid-template-columns: minmax(0, 1fr); }
     .proof { gap: 1.5rem; }
-    .stack > li { grid-template-columns: minmax(0, 1fr); gap: 1rem; position: static; min-height: 0; }
+    .stack > li { grid-template-columns: minmax(0, 1fr); position: static; min-height: 0; }
+    .stack img { aspect-ratio: 16 / 9; mask-image: linear-gradient(#000 65%, transparent); }
+    .banner img { aspect-ratio: 4 / 3; }
     .slide { align-items: start; align-content: start; }
     table { padding-inline: 1rem; }
     td b { display: block; }

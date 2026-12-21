@@ -84,4 +84,28 @@ export const projects = [
     parts: ['Raspberry Pi 3 and GPIO', 'Whisper speech to text', 'Ollama', 'Piper voice', 'WebSockets', 'Unreal Engine'],
     links: [['See the code', 'https://github.com/Yassinecoder06/EducationWeek_Hackathon']],
   },
+  {
+    id: 'gods',
+    title: 'Sorting company texts',
+    result: 'GODS 5.0, my first machine learning competition',
+    flow: [['Company texts'], ['Word patterns', 'Language model'], ['CatBoost', 'Regression'], ['Final model'], ['Environment', 'Social', 'Governance', 'None']],
+    text: [
+      'Does a sentence from a company talk about the environment, people, or how it is run? It can be several at once, or none, and the training data was small.',
+      'Two views of each text, its words and its meaning, go to separate models, and a last one learns whom to trust. I kept improving it after the event, to a score equivalent to 3rd place.',
+    ],
+    parts: ['FinBERT', 'TF-IDF', 'CatBoost', 'Stacking', 'Threshold tuning'],
+    links: [['See the code', 'https://github.com/Yassinecoder06/GODS5.0_Hackathon']],
+  },
+  {
+    id: 'nutrifit',
+    title: 'NutriFit',
+    result: 'Seneca Hacks 2025, 48 hours at INSAT',
+    flow: [['Body and level', 'Goal'], ['Fine-tuned T5'], ['Daily plan'], ['Meals', 'Workouts', 'Sleep']],
+    text: [
+      'Most fitness apps give everyone the same plan. NutriFit starts from your age, body, level and goal.',
+      'We fine-tuned a small language model on the hackathon’s data to write a plan of meals, training and rest, and put it behind an API. Beside it we built the mobile app, with accounts, workouts, a rest timer and progress tracking.',
+    ],
+    parts: ['Flutter', 'T5 with LoRA', 'FastAPI', 'Supabase'],
+    links: [['See the code', 'https://github.com/Yassinecoder06/NutriFit_APP']],
+  },
 ];

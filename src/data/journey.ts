@@ -1,4 +1,8 @@
 import type { Step } from '../components/Line.astro';
+import antenna from '../assets/art/antenna.png';
+import campus from '../assets/art/campus.png';
+import hall from '../assets/art/hall.png';
+import workshop from '../assets/art/workshop.png';
 
 export const journey: { year: string; steps: Step[] }[] = [
   {
@@ -14,7 +18,7 @@ export const journey: { year: string; steps: Step[] }[] = [
     year: '2025',
     steps: [
       { when: '2025', kind: 'main', title: 'B-Tech 25', result: 'Honorable mention', text: 'WanderSphere, a travel planning app in Flutter with an AI guide.', href: 'https://github.com/Yassinecoder06/B_Tech-25' },
-      { when: 'Sep 2025', kind: 'branch', title: 'NutriFit', text: 'Fitness and meal planning app.' },
+      { when: '12 – 14 Sep', kind: 'main', title: 'Seneca Hacks', text: 'NutriFit, a fitness and nutrition app built in 48 hours at INSAT.', href: '#nutrifit' },
       { when: '26 Nov 2025', kind: 'main', title: 'Hack For Good 4.0', result: '1st place', text: 'We classified how someone drives by combining the car’s own OBD-II signals with computer vision.', href: '#hack-for-good' },
       { when: 'Dec 2025', kind: 'branch', title: 'Hockey', text: 'Two AI players that learn by evolution (NEAT), playing against each other.', href: 'https://github.com/Yassinecoder06/Hockey' },
     ],
@@ -25,7 +29,7 @@ export const journey: { year: string; steps: Step[] }[] = [
       { when: 'Jan 2026', kind: 'branch', title: 'Zombie Run Bot', text: 'A YOLO model that plays a mobile game from screenshots.', href: 'https://github.com/Yassinecoder06/Zombie-Run-Bot' },
       { when: '18 Jan – 1 Feb', kind: 'main', title: 'Vectors in Orbit', text: 'Fin-e Trip, a shopping recommender that respects your budget, built on vector search.', href: 'https://github.com/Yassinecoder06/VectorsInOrbit_Hackathon' },
       { when: 'Feb 2026', kind: 'branch', title: 'FitTrack', text: 'Food, exercise and progress tracker in PHP and Postgres.', href: 'https://github.com/Yassinecoder06/Fitness_Tracker' },
-      { when: '14 – 15 Feb', kind: 'main', title: 'GODS 5.0', text: 'My first machine learning competition: sorting company texts by environmental, social and governance topic. I kept improving the model after the event, to a score equivalent to 3rd place.', href: 'https://github.com/Yassinecoder06/GODS5.0_Hackathon' },
+      { when: '14 – 15 Feb', kind: 'main', title: 'GODS 5.0', text: 'My first machine learning competition: sorting company texts by environmental, social and governance topic. I kept improving the model after the event, to a score equivalent to 3rd place.', href: '#gods' },
       { when: 'Apr 2026', kind: 'main', title: 'Education Week, IEEE Education Society', text: 'IA Companion, a Raspberry Pi 3 box that teaches science with sensors, voice and a 3D scene.', href: '#ia-companion' },
       { when: '1 – 3 May', kind: 'main', title: 'National Re-Tech Fusion 3.0', result: '3rd place', text: 'An energy intelligence system for a factory, from the sensors to the digital twin.', href: '#nrtf' },
       { when: 'May 2026', kind: 'branch', title: 'Smart Reservation API', text: 'Room booking in Spring Boot that refuses double bookings.', href: 'https://github.com/Yassinecoder06/Projet_AR' },
@@ -66,8 +70,8 @@ export const attempts: Step[] = [
 
 // Roles, oldest first.
 export const experience = [
-  { org: 'INSAT', role: 'Software engineering student', when: 'Sep 2024 – now', points: ['Entered after a Baccalauréat in Mathematics with 18.62 out of 20, ranked 152nd in Tunisia', 'Two finals in a row at the hackathons of Junior Entreprise INSAT', 'Competitive programming, security contests and side projects all along'], tags: ['Algorithms', 'Software design', 'Machine learning'] },
-  { org: 'CIM INSAT', role: 'Club website', when: 'Aug 2026', points: ['Built the public site of the INSAT maintenance club', 'A 3D motorcycle takes itself apart as you scroll'], tags: ['Web', '3D', 'Vercel'], href: 'https://cim-insat.vercel.app' },
-  { org: 'Orange Digital Center', role: 'AI intern', when: 'Jul 2026 – Dec 2026', points: ['Worked on Smart CapEx, a platform that helps Orange Tunisia decide where to invest in its mobile network', 'Learned the telecom field beside Orange’s own teams', 'Pitched it with the team to more than 200 people and won the national final'], tags: ['Forecasting', 'Optimisation', 'AI agents', 'Docker'], href: '#smart-capex' },
-  { org: 'Orange AI Hackathon', role: 'AI mentor', when: '13 – 16 Dec 2026', points: ['Explained the challenge to more than 30 teams and helped them through it', 'Took part in the technical evaluation', 'The problem: link network quality, complaints and churn to decide which customers to help first'], tags: ['Mentoring', 'Evaluation', 'Machine learning'] },
+  { org: 'INSAT', art: campus, role: 'Software engineering student', when: 'Sep 2024 – now', points: ['Entered after a Baccalauréat in Mathematics with 18.62 out of 20, ranked 152nd in Tunisia', 'Two finals in a row at the hackathons of Junior Entreprise INSAT', 'Competitive programming, security contests and side projects all along'], tags: ['Algorithms', 'Software design', 'Machine learning'] },
+  { org: 'CIM INSAT', art: workshop, role: 'Club website', when: 'Aug 2026', points: ['Built the public site of the INSAT maintenance club', 'A 3D motorcycle takes itself apart as you scroll'], tags: ['Web', '3D', 'Vercel'], href: 'https://cim-insat.vercel.app' },
+  { org: 'Orange Digital Center', art: antenna, role: 'AI intern', when: 'Jul 2026 – Dec 2026', points: ['Worked on Smart CapEx, a platform that helps Orange Tunisia decide where to invest in its mobile network', 'Learned the telecom field beside Orange’s own teams', 'Pitched it with the team to more than 200 people and won the national final'], tags: ['Forecasting', 'Optimisation', 'AI agents', 'Docker'], href: '#smart-capex' },
+  { org: 'Orange AI Hackathon', art: hall, role: 'AI mentor', when: '13 – 16 Dec 2026', points: ['Explained the challenge to more than 30 teams and helped them through it', 'Took part in the technical evaluation', 'The problem: link network quality, complaints and churn to decide which customers to help first'], tags: ['Mentoring', 'Evaluation', 'Machine learning'] },
 ];
