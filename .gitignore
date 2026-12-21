@@ -8,3 +8,6 @@ dist
 # Demo footage stays out of Git until its publication is confirmed (Forum rules).
 public/media/signepourmoi-live.mp4
 src/assets/signepourmoi-live.jpg
+
+# Private planning notes: this repo is public.
+docs/PLAN.md
