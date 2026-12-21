@@ -84,6 +84,11 @@ const nav = [
         {nav.map(([label, href]) => <a href={href}>{label}</a>)}
       </nav>
     </header>
+    <a class="repo" href="https://github.com/Yassinecoder06/Portfolio" aria-label="Code of this site on GitHub" title="Code of this site on GitHub">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={siGithub.path} /></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1z" /></svg>
+      <span>Star</span>
+    </a>
     <button class="motion pause" type="button" title="Stop motion" aria-label="Stop motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M8 5v14M16 5v14" /><path class="off" d="M8 5l11 7-11 7z" /></svg></button>
     <main id="main"><slot /></main>
     <footer id="contact" data-scene="terrace" data-depth="0.9">
@@ -196,6 +201,15 @@ const nav = [
     setTimeout(() => (copy.textContent = 'Copy'), 2000);
   });
 
+  // Live star count; without an answer, or with no stars yet, the button just says "Star".
+  const repo = document.querySelector<HTMLAnchorElement>('.repo')!;
+  fetch('https://api.github.com/repos/Yassinecoder06/Portfolio').then((r) => r.json()).then(({ stargazers_count: stars }) => {
+    if (!stars) return;
+    repo.querySelector('span')!.textContent = stars;
+    repo.classList.add('counted');
+    repo.ariaLabel = repo.title = `Code of this site on GitHub, ${stars} ${stars === 1 ? 'star' : 'stars'}`;
+  }).catch(() => {});
+
   // Kept for the visit, so the next page stays still too.
   const motion = document.querySelectorAll<HTMLButtonElement>('.motion');
   const setStill = (still: boolean) => {
@@ -239,14 +253,23 @@ const nav = [
   .name i { color: var(--hue); font-style: normal; }
   .name:hover { color: var(--text); }
   nav { display: flex; gap: clamp(0.9rem, 3vw, 2.25rem); font-size: 0.95rem; font-weight: 550; }
-  nav { margin-left: auto; margin-right: 4.25rem; }
+  nav { margin-left: auto; margin-right: 11.5rem; }
+  .repo { position: fixed; z-index: 21; top: 0.5rem; right: calc(var(--edge) + 3.25rem); height: 2.75rem; display: flex; align-items: center; gap: 0.4rem; padding-inline: 0.85rem; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: border-color 0.25s, color 0.25s; }
+  .repo:hover { border-color: var(--hue); }
+  .repo svg { width: 1.15rem; fill: currentColor; }
+  .repo svg + svg { width: 0.95rem; fill: var(--hue); margin-left: 0.15rem; }
   .pause { position: fixed; z-index: 21; top: 0.5rem; right: var(--edge); width: 2.75rem; height: 2.75rem; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; transition: border-color 0.25s, color 0.25s; }
   .pause:hover { color: var(--hue); border-color: var(--hue); }
   .pause svg { width: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
   .pause .off, :global(.still) .pause .on { display: none; }
   :global(.still) .pause .off { display: block; }
-  /* The menu fills a phone's width: there the button waits under it and scrolls away. */
-  @media (max-width: 640px) { nav { margin-right: 0; } .pause { position: absolute; z-index: 2; top: 4.4rem; } }
+  /* The menu fills a phone's width: there both buttons wait under it and scroll away. */
+  @media (max-width: 640px) {
+    nav { margin-right: 0; }
+    .pause, .repo { position: absolute; z-index: 2; top: 4.1rem; }
+    .repo { right: auto; left: var(--edge); padding-inline: 0.7rem; }
+    .repo:not(.counted) span { display: none; }
+  }
   nav a { text-decoration: none; padding-block: 0.65rem; background: linear-gradient(var(--hue), var(--hue)) 0 85% / 0 2px no-repeat; transition: background-size 0.35s var(--out); }
   nav a[aria-current] { background-size: 100% 2px; }
   nav a:hover { color: var(--text); background-size: 100% 2px; }
