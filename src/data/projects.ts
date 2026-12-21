@@ -1,8 +1,6 @@
-import liveVideo from '../assets/videos/signepourmoi-demo.mp4';
-import companionVideo from '../assets/videos/ia-companion-demo.mp4';
 import picare from '../assets/photos/picare-bedside-node.jpg';
-import live from '../assets/videos/signepourmoi-demo-cover.jpg';
-import companion from '../assets/videos/ia-companion-demo-cover.jpg';
+import signing from '../assets/illustrations/signepourmoi-avatar-signing.jpg';
+import companion from '../assets/photos/ia-companion-inside-the-box.jpg';
 
 export const projects = [
   {
@@ -37,9 +35,8 @@ export const projects = [
     tab: 'SignePourMoi',
     title: 'SignePourMoi',
     result: '4th place, IA Éthique 360',
-    image: live,
-    video: liveVideo,
-    alt: 'A French government speech on the left. On the right, the SignePourMoi avatar signs it in French Sign Language, with subtitles',
+    image: signing,
+    alt: 'The SignePourMoi 3D avatar signing with both hands raised',
     text: [
       'French goes in, as text, voice or film subtitles. A 3D avatar signs it in French Sign Language, with the movement of the hands and the grammar of the face.',
       'There was no ready solution to copy, so we built the data, the models, and a way to measure them. Five attempts failed before one worked.',
@@ -83,8 +80,7 @@ export const projects = [
     title: 'IA Companion',
     result: 'Education Week, IEEE Education Society',
     image: companion,
-    video: companionVideo,
-    alt: 'IA Companion demo: a wooden box of sensors controls light rays and logic gates in an Unreal Engine scene',
+    alt: 'Inside the wooden box: a Raspberry Pi, three light sensors, buttons and a battery, all wired together',
     text: [
       'A science lesson you can hold. A Raspberry Pi 3 sits in a wooden box with buttons, light sensors and a gyroscope. Turn the box, and the mirrors turn in an Unreal Engine scene until the light ray finds its way.',
       'Ask it a question out loud and it answers out loud. Speech recognition, the language model and the voice are all open models that can run on your own machines, without a cloud service.',

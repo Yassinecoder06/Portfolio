@@ -1,6 +1,6 @@
 ---
 import * as icons from 'simple-icons';
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Flow from '../components/Flow.astro';
 import { contests, experience, journey } from '../data/journey';
@@ -11,8 +11,6 @@ import hfg from '../assets/photos/hack-for-good-1st-place.jpg';
 import nrtf from '../assets/photos/nrtf-3rd-place.jpg';
 import desk from '../assets/illustrations/contests-desk.png';
 import ctf from '../assets/photos/securinets-ctf-certificate.jpg';
-
-const posters = await Promise.all(projects.map((p) => p.image && getImage({ src: p.image, format: 'webp', width: 1200 })));
 
 const facts = [
   ['3', 'hackathons won'],
@@ -141,11 +139,10 @@ const tools = [
     </div>
     <div class="tabs">{projects.map((p) => <a href={`#${p.id}`}>{p.tab}</a>)}</div>
     <div class="slides" id="slides" tabindex="0" role="region" aria-label="Projects, scroll sideways">
-      {projects.map((p, i) => (
+      {projects.map((p) => (
         <article class="card slide" id={p.id}>
           <div class="media">
             {p.flow ? <Flow rows={p.flow} label={`How ${p.title} works`} />
-              : p.video ? <video src={p.video} poster={posters[i]!.src} width={p.image.width} height={p.image.height} controls playsinline preload="none" aria-label={p.alt} />
               : <Image src={p.image} alt={p.alt!} widths={[480, 800, 1200]} sizes="(max-width: 900px) 88vw, 580px" />}
           </div>
           <div class="copy">
@@ -221,8 +218,6 @@ const tools = [
     const row = tabs[0].parentElement!;
     row.scrollTo({ left: tabs[current].offsetLeft - row.clientWidth / 2 + tabs[current].offsetWidth / 2 });
     buttons.forEach((b) => (b.disabled = !cards[current + Number(b.dataset.step)]));
-    // A video that slid away stops talking.
-    cards.forEach((c, i) => i !== current && c.querySelector('video')?.pause());
   };
   buttons.forEach((b) => b.addEventListener('click', () => go(current + Number(b.dataset.step))));
   slides.addEventListener('scroll', mark, { passive: true });
@@ -233,9 +228,9 @@ const tools = [
   .section > h2, .row { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
 
   /* Intro */
-  .hero { min-height: 100svh; display: grid; grid-template-columns: 1.35fr 1fr; gap: 2.5rem var(--gap); align-content: center; align-items: center; padding-block: 6rem 3rem; }
+  .hero { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: 1.35fr 1fr; gap: 2.5rem var(--gap); align-content: center; align-items: center; padding-block: 6rem 3rem; }
   .intro { display: grid; gap: 1.2rem; }
-  h1 { font-size: clamp(3.9rem, min(10vw, 17svh), 8.5rem); font-weight: 800; line-height: 0.88; letter-spacing: -0.055em; }
+  h1 { font-size: clamp(3.9rem, min(10vw, 17vh), 8.5rem); font-size: clamp(3.9rem, min(10vw, 17svh), 8.5rem); font-weight: 800; line-height: 0.88; letter-spacing: -0.055em; }
   h1 small { display: block; font-size: 0.32em; font-weight: 650; line-height: 1.5; letter-spacing: -0.03em; color: var(--text); }
   h1 span { display: block; color: var(--hue); }
   .tagline { font-size: clamp(1.15rem, 1.8vw, 1.45rem); font-weight: 600; letter-spacing: -0.015em; }
@@ -303,8 +298,7 @@ const tools = [
   .slides { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-inline: var(--edge); scroll-padding-inline: var(--edge); scrollbar-width: none; }
   .slide { flex: 0 0 calc(100vw - 2 * var(--edge)); max-width: 1200px; scroll-snap-align: start; scroll-margin-top: 9rem; display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(1.5rem, 3vw, 2.75rem); align-items: center; padding: clamp(1.1rem, 2.4vw, 2rem); background: var(--surface); }
   .media { border-radius: 0.75rem; overflow: clip; background: var(--bg); }
-  .media img, .media video { width: 100%; }
-  .media img { aspect-ratio: 4 / 3; object-fit: cover; }
+  .media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   .copy { display: grid; gap: 0.9rem; }
   .copy h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
   .tabs { position: relative; display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; padding: 4px var(--edge); margin-bottom: 1.25rem; }
@@ -330,8 +324,8 @@ const tools = [
 
   /* Journey: the view first, then the list slides over it */
   #journey { padding-top: 0; }
-  #journey > h2 { min-height: 58svh; display: grid; align-content: end; margin-bottom: 2rem; font-size: clamp(2.6rem, 6.4vw, 5.6rem); }
-  details { background: color-mix(in srgb, var(--surface) 96%, transparent); }
+  #journey > h2 { min-height: 58vh; min-height: 58svh; display: grid; align-content: end; margin-bottom: 2rem; font-size: clamp(2.6rem, 6.4vw, 5.6rem); }
+  details { background: var(--surface); background: color-mix(in srgb, var(--surface) 96%, transparent); }
   details { margin-bottom: 1rem; }
   summary { display: flex; justify-content: space-between; align-items: baseline; padding: 1.2rem 1.5rem; cursor: pointer; font-weight: 700; font-size: 1.6rem; letter-spacing: -0.03em; }
   summary:hover span { color: var(--hue); }

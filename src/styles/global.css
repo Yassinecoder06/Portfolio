@@ -40,7 +40,7 @@ h2 { font-size: clamp(2.1rem, 4.2vw, 3.5rem); }
 h3 { font-size: 1.4rem; line-height: 1.15; letter-spacing: -0.02em; }
 p { max-width: 54ch; }
 p, dd, li { text-wrap: pretty; }
-img, video { display: block; max-width: 100%; height: auto; }
+img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-color: var(--hue); text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
 a:hover { color: var(--hue); }
 :focus-visible { outline: 3px solid var(--hue); outline-offset: 4px; }
@@ -60,11 +60,11 @@ a:hover { color: var(--hue); }
 .button.quiet:hover { color: var(--ink); }
 .button:focus-visible { outline-offset: 3px; }
 /* A panel floating on the water. */
-.card { background: color-mix(in srgb, var(--surface) 90%, transparent); border: 1px solid var(--line); border-radius: 1.25rem; }
+.card { background: var(--surface); background: color-mix(in srgb, var(--surface) 90%, transparent); border: 1px solid var(--line); border-radius: 1.25rem; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .tags li { border: 1px solid var(--line); border-radius: 99px; padding: 0.15rem 0.75rem; font-size: 0.9rem; color: var(--hue); }
 .frame { background: var(--surface); }
-.frame img, .frame video { width: 100%; }
+.frame img { width: 100%; }
 figcaption { padding: 0.75rem 1rem; }
 .section { padding-block: clamp(3.5rem, 7vw, 6rem); }
 .section-head { display: grid; gap: 1.2rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
@@ -73,6 +73,12 @@ figcaption { padding: 0.75rem 1rem; }
 
 /* The visitor pressed "Stop motion". */
 .still * { animation-play-state: paused !important; }
+
+/* Safari before 16 */
+@supports not (overflow: clip) {
+  body { overflow-x: hidden; }
+  .strip, .stack > li, .wins li, .media, .view { overflow: hidden; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { background: var(--bg); scroll-behavior: auto; }

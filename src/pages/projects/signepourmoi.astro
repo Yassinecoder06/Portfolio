@@ -1,15 +1,12 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Line from '../../components/Line.astro';
 import { attempts } from '../../data/journey';
-import liveVideo from '../../assets/videos/signepourmoi-demo.mp4';
-import live from '../../assets/videos/signepourmoi-demo-cover.jpg';
+import signing from '../../assets/illustrations/signepourmoi-avatar-signing.jpg';
 import neutral from '../../assets/illustrations/avatar-face-statement.jpg';
 import yn from '../../assets/illustrations/avatar-face-yes-no-question.jpg';
 import wh from '../../assets/illustrations/avatar-face-open-question.jpg';
-
-const poster = await getImage({ src: live, format: 'webp', width: 1080 });
 
 const flow = [
   ['French', 'Typed, spoken, or read from film subtitles'],
@@ -47,8 +44,8 @@ const faces = [
         <p class="links"><a class="button" href="https://forum.yassinejemmali.me">Open the live site</a><a class="button quiet" href="https://github.com/Yassinecoder06/Forum_Hackathon">See the code</a></p>
       </div>
       <figure class="frame">
-        <video src={liveVideo} poster={poster.src} width="1336" height="740" playsinline controls preload="none" aria-label="A French government speech signed by the avatar, with subtitles"></video>
-        <figcaption class="mono">A government speech, signed from its subtitles. Automatic, not reviewed by a deaf signer</figcaption>
+        <Image src={signing} alt="The SignePourMoi 3D avatar signing with both hands raised" widths={[480, 800, 1081]} sizes="(max-width: 900px) 92vw, 640px" loading="eager" />
+        <figcaption class="mono">The avatar in the middle of a sentence. The movement is automatic, not reviewed by a deaf signer</figcaption>
       </figure>
     </header>
 
@@ -157,7 +154,7 @@ const faces = [
 </Base>
 
 <style>
-  .top { display: grid; grid-template-columns: 1fr 1.25fr; gap: var(--gap); align-items: center; min-height: 100svh; padding: 7rem var(--edge) 4rem; }
+  .top { display: grid; grid-template-columns: 1fr 1.25fr; gap: var(--gap); align-items: center; min-height: 100vh; min-height: 100svh; padding: 7rem var(--edge) 4rem; }
   .title h1 { font-size: clamp(2.8rem, 5.4vw, 4.8rem); }
   .title { display: grid; gap: 1.5rem; }
   .split { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 2rem var(--gap); }
@@ -173,7 +170,7 @@ const faces = [
   .lag .amber { fill: var(--hue); }
   .lag path { stroke: var(--hue); fill: none; }
   .say rect { fill: var(--line); }
-  .sign rect { fill: color-mix(in srgb, var(--deep) 70%, var(--bg)); }
+  .sign rect { fill: #2c6170; fill: color-mix(in srgb, var(--deep) 70%, var(--bg)); }
 
   .flow { display: grid; grid-template-columns: repeat(6, 1fr); }
   .flow li { border-top: 2px solid var(--hue); padding: 1.4rem 1rem 0 0; position: relative; display: grid; gap: 0.5rem; align-content: start; }

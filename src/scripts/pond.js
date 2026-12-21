@@ -37,6 +37,7 @@ const surface = `#version 300 es
   }`;
 
 export function createPond(canvas, first, { rain = 1500 } = {}) {
+  if (sessionStorage.getItem('slow')) throw new Error('This device was too slow for the water on the last page');
   // No graphics card: the still pictures are better than a slow pond.
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
   if (!gl || !gl.getExtension('EXT_color_buffer_float')) throw new Error('WebGL2 float targets are missing');
@@ -69,7 +70,7 @@ export function createPond(canvas, first, { rain = 1500 } = {}) {
   const step = program(waves), paint = program(surface);
   let a = target(), b = target();
   let ratio = Math.min(devicePixelRatio, 1.5);
-  let cols = 1, aspect = 1, last = 0, clock = 0, nextRain = 0, slow = 0, spread = 1;
+  let cols = 1, aspect = 1, last = 0, clock = 0, nextRain = 0, since = 0, frames = 0, spread = 1, off = false;
   const rows = 260, drops = [], values = new Float32Array(32), pointer = [0.5, 0.4];
   let origin = [0.5, 0.4];
 
@@ -118,14 +119,29 @@ export function createPond(canvas, first, { rain = 1500 } = {}) {
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     [a, b] = [b, a];
   }
+  // Too slow even with few pixels: back to the still pictures.
+  function stop() {
+    off = true;
+    sessionStorage.setItem('slow', '1');
+    canvas.classList.remove('ready');
+    setTimeout(() => gl.getExtension('WEBGL_lose_context')?.loseContext(), 700);
+  }
   function draw(time) {
+    if (off) return;
     requestAnimationFrame(draw);
     const gap = time - last;
     last = time;
-    if (gap > 500 || !canvas.clientWidth || !before.fit) return; // back from another tab, or motion is or was stopped
+    if (gap > 2000 || !canvas.clientWidth || !before.fit) { since = 0; return; } // back from another tab, or motion is or was stopped
     // A slow screen card gets fewer pixels instead of a slow page.
-    slow = Math.max(0, slow + (gap > 26 ? 1 : -1));
-    if (slow > 50 && ratio > 0.6) { ratio *= 0.7; slow = 0; fit(); }
+    if (!since) { since = time + 1500; frames = 0; } // the page is still loading
+    if (time > since) frames++;
+    if (time - since > 1500) {
+      if ((time - since) / frames > 28) {
+        if (ratio < 0.6) return stop();
+        ratio *= 0.7; fit();
+      }
+      since = time; frames = 0;
+    }
     clock = Math.min(clock + gap, 50);
     if (time > nextRain) { drops.push({ x: Math.random(), y: Math.random(), size: 0.018, force: 0.07, life: 46 }); nextRain = time + rain * (0.4 + Math.random()); }
     // Fixed steps, so the water moves at one speed on every screen.
@@ -156,6 +172,7 @@ export function createPond(canvas, first, { rain = 1500 } = {}) {
   };
   addEventListener('pointermove', (e) => touch(e, 0.03, 0.05, 2, 6), { passive: true });
   addEventListener('pointerdown', (e) => touch(e, 0.03, 0.17, 80, 8), { passive: true });
+  document.addEventListener('visibilitychange', () => { since = 0; });
   canvas.addEventListener('webglcontextlost', () => canvas.classList.remove('ready'));
   new ResizeObserver(fit).observe(canvas);
   fit();
@@ -165,7 +182,7 @@ export function createPond(canvas, first, { rain = 1500 } = {}) {
 
   return {
     show(img) {
-      if (img === after.img) return;
+      if (off || img === after.img) return;
       if (before !== after) gl.deleteTexture(before.t);
       before = after;
       after = picture(img);
