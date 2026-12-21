@@ -35,6 +35,7 @@ export const journey: { year: string; steps: Step[] }[] = [
       { when: 'Jun 2026', kind: 'branch', title: 'NeuroWeave', text: 'A local memory system for AI.', href: 'https://github.com/Yassinecoder06/NeuroWeave' },
       { when: 'Jul – Dec', kind: 'main', title: 'AI internship at Orange Digital Center', text: 'Six months on Smart CapEx, a platform that helps Orange Tunisia decide where to invest in its mobile network.', href: '#smart-capex' },
       { when: 'Jul 2026', kind: 'branch', title: 'JellyMusic downloader', text: 'Finds and files music from a plain sentence.', href: 'https://github.com/Yassinecoder06/JellyMusicDownloderCLI' },
+      { when: 'Aug 2026', kind: 'branch', title: 'JellyMusic listener', text: 'Plays that music in the terminal, from a Jellyfin server or a local folder, with real album covers.', href: 'https://github.com/Yassinecoder06/JellyMusicListenerCLI' },
       { when: 'Aug 2026', kind: 'branch', title: 'Muse, AudioMatic and the CIM website', text: 'A self-hosted notes app, a music app, and the site of the INSAT maintenance club.', href: 'https://cim-insat.vercel.app' },
       { when: '24 – 27 Sep', kind: 'main', title: 'Securinets CTF Friendly', result: '9th of 399 teams', text: 'Team L society solved 186 security challenges.' },
       { when: 'Oct 2026', kind: 'main', title: 'TSYP14 NEXUS challenge, phase 1', text: 'AquaMesh, a small box under a drain cover that warns the city before the street floods.' },
