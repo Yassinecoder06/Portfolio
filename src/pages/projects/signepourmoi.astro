@@ -172,7 +172,7 @@ const faces = [
   .lag .amber { fill: var(--hue); }
   .lag path { stroke: var(--hue); fill: none; }
   .say rect { fill: var(--line); }
-  .sign rect { fill: var(--deep); }
+  .sign rect { fill: color-mix(in srgb, var(--deep) 70%, var(--bg)); }
 
   .flow { display: grid; grid-template-columns: repeat(6, 1fr); }
   .flow li { border-top: 2px solid var(--hue); padding: 1.4rem 1rem 0 0; position: relative; display: grid; gap: 0.5rem; align-content: start; }
@@ -195,10 +195,12 @@ const faces = [
   @media (max-width: 900px) {
     .top, .split { grid-template-columns: minmax(0, 1fr); }
     .sticky { position: static; }
-    .faces { grid-template-columns: 1fr; }
     .flow { grid-template-columns: 1fr; border-left: 2px solid var(--hue); }
     .flow li { border-top: 0; padding: 0 0 1.75rem 1.5rem; }
     .flow li::before { left: -7px; top: 5px; }
-    .scores > div { grid-template-columns: 1fr; gap: 0.3rem; }
+  }
+  @media (max-width: 640px) {
+    .faces, .scores > div { grid-template-columns: 1fr; }
+    .scores > div { gap: 0.3rem; }
   }
 </style>

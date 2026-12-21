@@ -122,7 +122,7 @@ export function createPond(canvas, first, { rain = 1500 } = {}) {
     requestAnimationFrame(draw);
     const gap = time - last;
     last = time;
-    if (gap > 500) return; // back from another tab
+    if (gap > 500 || !canvas.clientWidth || !before.fit) return; // back from another tab, or motion is or was stopped
     // A slow screen card gets fewer pixels instead of a slow page.
     slow = Math.max(0, slow + (gap > 26 ? 1 : -1));
     if (slow > 50 && ratio > 0.6) { ratio *= 0.7; slow = 0; fit(); }

@@ -270,11 +270,12 @@ const tools = [
 
   /* Experience: each card slides over the one before */
   .stack { display: grid; gap: 1.5rem; }
-  .stack > li { position: sticky; top: calc(6rem + var(--i) * 1.1rem); display: grid; grid-template-columns: 0.75fr 1fr; min-height: 21rem; overflow: clip; background: var(--surface); }
+  .stack > li { position: relative; display: grid; grid-template-columns: 0.75fr 1fr; min-height: 21rem; overflow: clip; background: var(--surface); }
   .stack .role { padding: clamp(1.4rem, 3vw, 2.25rem); align-self: center; }
   .shot { position: relative; min-height: 100%; background: var(--bg); }
   .shot > :global(*) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
-  @media (min-width: 901px) and (max-width: 1200px) { .stack > li { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 901px) and (min-height: 640px) { .stack > li { position: sticky; top: calc(6rem + var(--i) * 1.1rem); } }
+  @media (min-width: 641px) and (max-width: 1200px) { .stack > li { grid-template-columns: 1fr 1fr; } }
   .shot > :global(.whole) { object-fit: contain; object-position: center; background: #dcdddc; }
   .shot > .logo { inset: 0 14%; width: 72%; object-fit: contain; object-position: center; }
   .org { font-weight: 750; font-size: 1.15rem; margin-bottom: 0.3rem; color: var(--hue); }
@@ -328,7 +329,7 @@ const tools = [
 
   /* Journey: the view first, then the list slides over it */
   #journey { padding-top: 0; }
-  #journey > h2 { min-height: 82svh; display: grid; align-content: end; margin-bottom: 2rem; font-size: clamp(2.6rem, 6.4vw, 5.6rem); }
+  #journey > h2 { min-height: 58svh; display: grid; align-content: end; margin-bottom: 2rem; font-size: clamp(2.6rem, 6.4vw, 5.6rem); }
   details { background: color-mix(in srgb, var(--surface) 96%, transparent); }
   details { margin-bottom: 1rem; }
   summary { display: flex; justify-content: space-between; align-items: baseline; padding: 1.2rem 1.5rem; cursor: pointer; font-weight: 700; font-size: 1.6rem; letter-spacing: -0.03em; }
@@ -353,20 +354,29 @@ const tools = [
     .portrait { width: 13rem; grid-row: 1; }
     .facts { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
     .facts div { flex-direction: column-reverse; align-items: start; gap: 0.1rem; border-radius: 1.25rem; padding: 0.8rem 1rem; }
-    .proof, .contests, .slide, .tools { grid-template-columns: minmax(0, 1fr); }
-    .proof { gap: 1.5rem; }
-    .stack > li { grid-template-columns: minmax(0, 1fr); position: static; min-height: 0; }
-    .shot { aspect-ratio: 4 / 3; min-height: 0; }
-    .slide { align-items: start; align-content: start; }
-    table { padding-inline: 1rem; }
-    td b { display: block; }
-    .drops { width: 4.4rem; }
-    .drops i { width: 0.6rem; height: 0.6rem; }
+    .contests { grid-template-columns: minmax(0, 1fr); }
+    .proof { grid-template-columns: 1fr 1fr; }
+    .scene { aspect-ratio: 21 / 9; object-fit: cover; }
     details li { grid-template-columns: minmax(0, 1fr); padding-left: 1.4rem; }
     details li::before { left: 0; top: 1.15rem; }
     details ol::before { left: calc(1.5rem + 0.24rem); }
   }
-  @media (max-width: 700px) { .wins { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) {
+    .wins, .proof, .slide, .tools, .stack > li { grid-template-columns: minmax(0, 1fr); }
+    .proof { gap: 1.5rem; }
+    .stack > li { min-height: 0; }
+    .shot { aspect-ratio: 4 / 3; min-height: 0; }
+    .slide { align-items: start; align-content: start; }
+    .scene { aspect-ratio: auto; }
+    table { padding-inline: 1rem; }
+    td b { display: block; }
+    .drops { width: 4.4rem; }
+    .drops i { width: 0.6rem; height: 0.6rem; }
+  }
+  /* Room for a finger, without moving the text. */
+  @media (pointer: coarse) {
+    .event a, details .name a, .stack h3 a, .tools a { padding-block: 0.6rem; margin-block: -0.45rem; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .slides { scroll-behavior: auto; }
     .lane { width: auto; justify-content: center; }

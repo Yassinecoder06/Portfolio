@@ -38,7 +38,8 @@ h1, h2, h3 { font-weight: 700; line-height: 1; letter-spacing: -0.035em; text-wr
 h1 { font-size: clamp(2.6rem, 6vw, 5rem); }
 h2 { font-size: clamp(2.1rem, 4.2vw, 3.5rem); }
 h3 { font-size: 1.4rem; line-height: 1.15; letter-spacing: -0.02em; }
-p { text-wrap: pretty; max-width: 62ch; }
+p { max-width: 54ch; }
+p, dd, li { text-wrap: pretty; }
 img, video { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-color: var(--hue); text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
 a:hover { color: var(--hue); }
@@ -69,6 +70,9 @@ figcaption { padding: 0.75rem 1rem; }
 .section-head { display: grid; gap: 1.2rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: var(--hue); color: var(--ink); padding: 0.6rem 1rem; }
+
+/* The visitor pressed "Stop motion". */
+.still * { animation-play-state: paused !important; }
 
 @media (prefers-reduced-motion: reduce) {
   html { background: var(--bg); scroll-behavior: auto; }
