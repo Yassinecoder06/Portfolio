@@ -12,8 +12,7 @@
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
-    "astro": "^7.5.2",
-    "three": "^0.188.0"
+    "astro": "^7.5.2"
   },
   "devDependencies": {
     "simple-icons": "^16.41.0"

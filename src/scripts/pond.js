@@ -1,109 +1,174 @@
-// Turns an illustration into the surface of a pond: a small wave simulation on the GPU bends the picture.
-import * as THREE from 'three';
-
-const quad = 'varying vec2 uv_; void main() { uv_ = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+// The page is the surface of a pond: a small wave simulation on the GPU bends the picture,
+// and a new picture arrives as one large ripple. Plain WebGL2, no library.
+const quad = `#version 300 es
+  out vec2 at; void main() { vec2 p = vec2(gl_VertexID & 1, gl_VertexID >> 1); at = p; gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
 // r: height now, g: height one step before.
-const waves = `
-  varying vec2 uv_; uniform sampler2D last; uniform vec2 cell; uniform vec4 drops[8]; uniform float aspect;
+const waves = `#version 300 es
+  precision highp float; in vec2 at; out vec4 o;
+  uniform sampler2D last; uniform vec2 cell; uniform vec4 drops[8]; uniform float aspect;
   void main() {
-    vec4 c = texture2D(last, uv_);
-    float around = texture2D(last, uv_ + vec2(cell.x, 0.0)).r + texture2D(last, uv_ - vec2(cell.x, 0.0)).r
-                 + texture2D(last, uv_ + vec2(0.0, cell.y)).r + texture2D(last, uv_ - vec2(0.0, cell.y)).r;
+    vec4 c = texture(last, at);
+    float around = texture(last, at + vec2(cell.x, 0.0)).r + texture(last, at - vec2(cell.x, 0.0)).r
+                 + texture(last, at + vec2(0.0, cell.y)).r + texture(last, at - vec2(0.0, cell.y)).r;
     float next = (around * 0.5 - c.g) * 0.986;
     for (int i = 0; i < 8; i++) {
-      float d = length((uv_ - drops[i].xy) * vec2(aspect, 1.0)) / drops[i].z;
+      float d = length((at - drops[i].xy) * vec2(aspect, 1.0)) / drops[i].z;
       if (d < 1.0) next += drops[i].w * (0.5 + 0.5 * cos(d * 3.14159));
     }
-    gl_FragColor = vec4(next, c.r, 0.0, 1.0);
+    o = vec4(next, c.r, 0.0, 1.0);
   }`;
-const surface = `
-  varying vec2 uv_; uniform sampler2D water; uniform sampler2D art; uniform vec2 cell; uniform vec2 cover; uniform vec2 focus;
+const surface = `#version 300 es
+  precision highp float; in vec2 at; out vec4 o;
+  uniform sampler2D water, before, after; uniform vec2 cell, origin; uniform vec4 fitBefore, fitAfter; uniform float aspect, spread;
+  vec3 pic(sampler2D t, vec4 fit, vec2 p) { return texture(t, clamp(p * fit.xy + fit.zw, 0.001, 0.999)).rgb; }
   void main() {
-    vec2 slope = vec2(texture2D(water, uv_ + vec2(cell.x, 0.0)).r - texture2D(water, uv_ - vec2(cell.x, 0.0)).r,
-                      texture2D(water, uv_ + vec2(0.0, cell.y)).r - texture2D(water, uv_ - vec2(0.0, cell.y)).r);
-    vec2 at = (uv_ - slope * 0.09) * cover + (1.0 - cover) * focus;
-    float shine = clamp(dot(slope, vec2(-0.7, 0.7)) * 1.6, -0.18, 0.5);
-    gl_FragColor = vec4(texture2D(art, clamp(at, 0.001, 0.999)).rgb + shine * vec3(0.75, 0.95, 1.0), 1.0);
+    vec2 slope = vec2(texture(water, at + vec2(cell.x, 0.0)).r - texture(water, at - vec2(cell.x, 0.0)).r,
+                      texture(water, at + vec2(0.0, cell.y)).r - texture(water, at - vec2(0.0, cell.y)).r);
+    float shown = 1.0;
+    if (spread < 1.0) {
+      vec2 away = (at - origin) * vec2(aspect, 1.0);
+      float d = length(away), edge = d - spread * (length(vec2(aspect, 1.0)) + 0.25);
+      slope += away / max(d, 0.001) * sin(edge * 46.0) * exp(-abs(edge) * 11.0) * 0.32 * (1.0 - spread * 0.6);
+      shown = 1.0 - smoothstep(-0.07, 0.03, edge);
+    }
+    vec2 p = at - slope * 0.09;
+    vec3 c = shown < 1.0 ? mix(pic(before, fitBefore, p), pic(after, fitAfter, p), shown) : pic(after, fitAfter, p);
+    o = vec4(c + clamp(dot(slope, vec2(-0.7, 0.7)) * 1.6, -0.18, 0.5) * vec3(0.75, 0.95, 1.0), 1.0);
   }`;
 
-export function createPond(canvas, img, { rain = 0, area = canvas.parentElement } = {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
-  renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
-  const camera = new THREE.Camera();
-  const plane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2));
-  plane.frustumCulled = false;
-  const scene = new THREE.Scene().add(plane);
-  const art = new THREE.Texture(img);
-  const cell = { value: new THREE.Vector2() };
-  const u = { last: { value: null }, cell, drops: { value: Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, 1, 0)) }, aspect: { value: 1 } };
-  const v = { water: { value: null }, art: { value: art }, cell, cover: { value: new THREE.Vector2(1, 1) }, focus: { value: new THREE.Vector2() } };
-  const step = new THREE.ShaderMaterial({ vertexShader: quad, fragmentShader: waves, uniforms: u });
-  const paint = new THREE.ShaderMaterial({ vertexShader: quad, fragmentShader: surface, uniforms: v });
-  const options = { type: THREE.HalfFloatType, depthBuffer: false };
-  let a = new THREE.WebGLRenderTarget(1, 1, options);
-  let b = new THREE.WebGLRenderTarget(1, 1, options);
-  const drops = [];
-  let frame = 0, last = 0, clock = 0, nextRain = 0;
+export function createPond(canvas, first, { rain = 1500 } = {}) {
+  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' });
+  if (!gl || !gl.getExtension('EXT_color_buffer_float')) throw new Error('WebGL2 float targets are missing');
+  const program = (source) => {
+    const p = gl.createProgram();
+    for (const [type, text] of [[gl.VERTEX_SHADER, quad], [gl.FRAGMENT_SHADER, source]]) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(p, s);
+    }
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const at = {};
+    for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) {
+      const name = gl.getActiveUniform(p, i).name.replace('[0]', '');
+      at[name] = gl.getUniformLocation(p, name);
+    }
+    return { p, at };
+  };
+  const texture = () => {
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
+    for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR);
+    return t;
+  };
+  const bind = (unit, t) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); };
+  const target = () => ({ t: texture(), f: gl.createFramebuffer() });
+  const step = program(waves), paint = program(surface);
+  let a = target(), b = target();
+  let ratio = Math.min(devicePixelRatio, 1.5);
+  let cols = 1, aspect = 1, last = 0, clock = 0, nextRain = 0, slow = 0, spread = 1;
+  const rows = 260, drops = [], values = new Float32Array(32), pointer = [0.5, 0.4];
+  let origin = [0.5, 0.4];
+
+  const picture = (img) => {
+    const it = { img, t: texture() };
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    return it;
+  };
+  // Same framing as object-fit: cover on the image underneath.
+  const frame = (it) => {
+    const pic = it.img.naturalWidth / it.img.naturalHeight;
+    const w = Math.min(1, aspect / pic), h = Math.min(1, pic / aspect);
+    const [x, y] = getComputedStyle(it.img).objectPosition.split(' ').map((p) => parseFloat(p) / 100);
+    it.fit = [w, h, (1 - w) * x, (1 - h) * (1 - y)];
+  };
+  let before = picture(first), after = before;
 
   function fit() {
     const { clientWidth: w, clientHeight: h } = canvas;
-    if (!w || !h || !img.naturalWidth) return;
-    renderer.setSize(w, h, false);
-    const rows = 260, cols = Math.round((rows * w) / h);
-    a.setSize(cols, rows); b.setSize(cols, rows);
-    cell.value.set(1 / cols, 1 / rows);
-    u.aspect.value = w / h;
-    // Same framing as object-fit: cover on the image underneath.
-    const box = w / h, pic = img.naturalWidth / img.naturalHeight;
-    v.cover.value.set(Math.min(1, box / pic), Math.min(1, pic / box));
-    const [x, y] = getComputedStyle(img).objectPosition.split(' ').map((p) => parseFloat(p) / 100);
-    v.focus.value.set(x, 1 - y);
+    if (!w || !h) return;
+    canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio);
+    aspect = w / h; cols = Math.round(rows * aspect);
+    for (const { t, f } of [a, b]) {
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, cols, rows, 0, gl.RG, gl.HALF_FLOAT, null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+      gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    }
+    frame(before); frame(after);
   }
   function wave() {
-    u.last.value = a.texture;
-    plane.material = step;
-    renderer.setRenderTarget(b);
-    renderer.render(scene, camera);
-    renderer.setRenderTarget(null);
+    // A drop bobs for a few beats, which is what makes several rings instead of one.
+    for (let i = 0; i < 8; i++) {
+      const d = drops[i];
+      if (!d) { values.set([0, 0, 1, 0], i * 4); continue; }
+      d.left = (d.left ?? d.life) - 1;
+      values.set([d.x, d.y, d.size, d.force * Math.sin((d.life - d.left) * 0.42) * (d.left / d.life)], i * 4);
+    }
+    for (let i = drops.length - 1; i >= 0; i--) if (drops[i].left <= 0) drops.splice(i, 1);
+    bind(0, a.t);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, b.f);
+    gl.uniform4fv(step.at.drops, values);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     [a, b] = [b, a];
   }
   function draw(time) {
-    frame = requestAnimationFrame(draw);
-    clock = Math.min(clock + time - last, 50);
+    requestAnimationFrame(draw);
+    const gap = time - last;
     last = time;
-    if (rain && time > nextRain) { drops.push([Math.random(), Math.random(), 0.018, 0.07, 46]); nextRain = time + rain * (0.4 + Math.random()); }
+    if (gap > 500) return; // back from another tab
+    // A slow screen card gets fewer pixels instead of a slow page.
+    slow = Math.max(0, slow + (gap > 26 ? 1 : -1));
+    if (slow > 50 && ratio > 0.6) { ratio *= 0.7; slow = 0; fit(); }
+    clock = Math.min(clock + gap, 50);
+    if (time > nextRain) { drops.push({ x: Math.random(), y: Math.random(), size: 0.018, force: 0.07, life: 46 }); nextRain = time + rain * (0.4 + Math.random()); }
     // Fixed steps, so the water moves at one speed on every screen.
-    for (; clock >= 12; clock -= 12) {
-      // A drop bobs for a few beats, which is what makes several rings instead of one.
-      u.drops.value.forEach((slot, i) => {
-        const d = drops[i];
-        if (!d) return slot.set(0, 0, 1, 0);
-        d.life = (d.life ?? d[4]) - 1;
-        slot.set(d[0], d[1], d[2], d[3] * Math.sin((d[4] - d.life) * 0.42) * (d.life / d[4]));
-      });
-      for (let i = drops.length - 1; i >= 0; i--) if (drops[i].life <= 0) drops.splice(i, 1);
-      wave();
-    }
-    v.water.value = a.texture;
-    plane.material = paint;
-    renderer.render(scene, camera);
+    gl.useProgram(step.p);
+    gl.viewport(0, 0, cols, rows);
+    gl.uniform2f(step.at.cell, 1 / cols, 1 / rows);
+    gl.uniform1f(step.at.aspect, aspect);
+    for (; clock >= 12; clock -= 12) wave();
+
+    if (spread < 1) spread = Math.min(1, spread + Math.min(gap, 50) / 1500);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.useProgram(paint.p);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    bind(0, a.t); bind(1, before.t); bind(2, after.t);
+    gl.uniform1i(paint.at.before, 1); gl.uniform1i(paint.at.after, 2);
+    gl.uniform2f(paint.at.cell, 1 / cols, 1 / rows);
+    gl.uniform2fv(paint.at.origin, origin);
+    gl.uniform4fv(paint.at.fitBefore, before.fit); gl.uniform4fv(paint.at.fitAfter, after.fit);
+    gl.uniform1f(paint.at.aspect, aspect);
+    gl.uniform1f(paint.at.spread, 1 - (1 - spread) ** 1.7);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
-  const drop = (e, size, force, life) => {
+  const touch = (e, size, force, life, room) => {
     const r = canvas.getBoundingClientRect();
-    if (drops.length < (life > 1 ? 8 : 6)) drops.push([(e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height, size, force, life]);
+    pointer[0] = (e.clientX - r.left) / r.width; pointer[1] = 1 - (e.clientY - r.top) / r.height;
+    if (drops.length < room) drops.push({ x: pointer[0], y: pointer[1], size, force, life });
   };
-  area.addEventListener('pointermove', (e) => drop(e, 0.03, 0.05, 2), { passive: true });
-  area.addEventListener('pointerdown', (e) => drop(e, 0.03, 0.17, 80), { passive: true });
-  img.addEventListener('load', () => { art.dispose(); art.needsUpdate = true; fit(); });
-  art.needsUpdate = true;
-  fit();
+  addEventListener('pointermove', (e) => touch(e, 0.03, 0.05, 2, 6), { passive: true });
+  addEventListener('pointerdown', (e) => touch(e, 0.03, 0.17, 80, 8), { passive: true });
+  canvas.addEventListener('webglcontextlost', () => canvas.classList.remove('ready'));
   new ResizeObserver(fit).observe(canvas);
-  drops.push([0.7, 0.55, 0.035, 0.17, 90]);
-  new IntersectionObserver(([e]) => {
-    cancelAnimationFrame(frame);
-    if (e.isIntersecting) { last = performance.now(); frame = requestAnimationFrame(draw); }
-  }).observe(canvas);
+  fit();
+  drops.push({ x: 0.7, y: 0.45, size: 0.035, force: 0.17, life: 90 });
+  requestAnimationFrame((t) => { last = t; draw(t); });
   canvas.classList.add('ready');
+
+  return {
+    show(img) {
+      if (img === after.img) return;
+      if (before !== after) gl.deleteTexture(before.t);
+      before = after;
+      after = picture(img);
+      frame(after);
+      origin = [...pointer];
+      spread = 0;
+    },
+  };
 }

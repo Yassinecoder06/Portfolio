@@ -1,7 +1,6 @@
 @import '@fontsource-variable/geist';
 @import '@fontsource/ibm-plex-mono/400.css';
 
-
 @view-transition { navigation: auto; }
 
 :root {
@@ -66,7 +65,7 @@ a:hover { color: var(--hue); }
 .frame { background: var(--surface); }
 .frame img, .frame video { width: 100%; }
 figcaption { padding: 0.75rem 1rem; }
-.section { padding-block: clamp(4.5rem, 10vw, 8.5rem); }
+.section { padding-block: clamp(3.5rem, 7vw, 6rem); }
 .section-head { display: grid; gap: 1.2rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: var(--hue); color: var(--ink); padding: 0.6rem 1rem; }

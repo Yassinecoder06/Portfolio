@@ -10,7 +10,6 @@ import osc from '../assets/osc-award.jpg';
 import hfg from '../assets/hack-for-good.jpg';
 import nrtf from '../assets/nrtf-award.jpg';
 import desk from '../assets/art/desk.png';
-import terrace from '../assets/art/hero.png';
 import ctf from '../assets/ctf-award.jpg';
 
 const posters = await Promise.all(projects.map((p) => p.image && getImage({ src: p.image, format: 'webp', width: 1200 })));
@@ -53,9 +52,9 @@ const tools = [
   title="Yassine Jemmali, AI and software engineer"
   description="Building intelligent systems. Engineering possibilities. AI, computer vision, software and DevOps projects by a software engineering student at INSAT, Tunis."
 >
-  <section class="hero wrap">
+  <section class="hero wrap" data-scene="night" data-depth="0.05">
     <div class="intro">
-      <h1>Hello, I’m <span>Yassine Jemmali</span></h1>
+      <h1><small>Hello, I’m</small> <span>Yassine</span> <span>Jemmali</span></h1>
       <p class="tagline">Building intelligent systems. Engineering possibilities.</p>
       <p class="lead">I’m a software engineering student at INSAT in Tunis. I work on applied AI, computer vision, and the Linux servers that keep them running. I like problems where nobody can hand you the answer.</p>
       <div class="links">
@@ -75,14 +74,14 @@ const tools = [
     </dl>
   </section>
 
-  <section id="skills" class="section">
+  <section id="skills" class="section" data-scene="night" data-depth="0.72">
     <h2 class="wrap">Skills</h2>
     <div class="strip">
       {logos.map((row) => (
         <div class="lane">
           {[false, true].map((copy) => (
             <ul aria-hidden={copy ? 'true' : undefined}>
-              {row.map((l) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={l.path} /></svg>{l.title}</li>)}
+              {row.map((l) => <li><svg viewBox="0 0 24 24" aria-hidden="true">{copy ? <use href={`#i-${l.title}`} /> : <path id={`i-${l.title}`} d={l.path} />}</svg>{l.title}</li>)}
             </ul>
           ))}
         </div>
@@ -93,7 +92,7 @@ const tools = [
     </dl>
   </section>
 
-  <section id="experience" class="section wrap">
+  <section id="experience" class="section wrap" data-scene="court" data-depth="0.45">
     <h2>Experience</h2>
     <ol class="stack">
       {experience.map((e, i) => (
@@ -111,7 +110,7 @@ const tools = [
     </ol>
   </section>
 
-  <section id="highlights" class="section wrap">
+  <section id="highlights" class="section wrap" data-scene="court" data-depth="0.45">
     <h2>Highlights</h2>
     <ul class="wins">
       {wins.map((w) => (
@@ -128,7 +127,7 @@ const tools = [
     </ul>
   </section>
 
-  <section id="projects" class="section">
+  <section id="projects" class="section" data-scene="street" data-depth="0.5">
     <div class="wrap row">
       <h2>Projects</h2>
       <div class="arrows">
@@ -136,6 +135,7 @@ const tools = [
         <button type="button" data-step="1" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
       </div>
     </div>
+    <div class="tabs">{projects.map((p) => <a href={`#${p.id}`}>{p.tab}</a>)}</div>
     <div class="slides" id="slides" tabindex="0" role="region" aria-label="Projects, scroll sideways">
       {projects.map((p, i) => (
         <article class="card slide" id={p.id}>
@@ -154,13 +154,12 @@ const tools = [
         </article>
       ))}
     </div>
-    <div class="wrap dots">{projects.map((p) => <a href={`#${p.id}`} aria-label={p.title}></a>)}</div>
     <ul class="wrap tools">
-      {tools.map((t) => <li><a href={t.href}>{t.name}</a><p class="muted">{t.text}</p></li>)}
+      {tools.map((t) => <li class="card"><a href={t.href}>{t.name}</a><p class="muted">{t.text}</p></li>)}
     </ul>
   </section>
 
-  <section id="contests" class="section wrap contests">
+  <section id="contests" class="section wrap contests" data-scene="street" data-depth="0.74">
     <div>
       <h2>Competitive programming</h2>
       <p>I started on Codeforces in the summer of 2025 out of curiosity, and it became a habit. In the 2025–26 season I competed with my team, Kabout_beloté. Each drop is a problem we solved.</p>
@@ -180,11 +179,8 @@ const tools = [
     </table>
   </section>
 
-  <section id="journey" class="section wrap">
-    <div class="banner">
-      <Image src={terrace} alt="" widths={[640, 1344]} sizes="(max-width: 1200px) 92vw, 1200px" />
-      <h2>The whole path, in order</h2>
-    </div>
+  <section id="journey" class="section wrap" data-scene="terrace" data-depth="0.12">
+    <h2>The whole path,<br />in order</h2>
     {journey.map(({ year, steps }, n) => (
       <details class="card" open={n === journey.length - 1}>
         <summary><span>{year}</span><small>{steps.length} steps</small></summary>
@@ -208,14 +204,18 @@ const tools = [
 <script>
   const slides = document.getElementById('slides')!;
   const cards = [...slides.children] as HTMLElement[];
-  const dots = [...document.querySelectorAll('.dots a')];
+  const tabs = [...document.querySelectorAll<HTMLElement>('.tabs a')];
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-step]');
   let current = 0;
+  // Tabs move the cards, not the page.
+  tabs.forEach((t, i) => t.addEventListener('click', (e) => { e.preventDefault(); history.replaceState(null, '', t.getAttribute('href')); go(i); }));
   const go = (i: number) => slides.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft });
   const mark = () => {
     const at = slides.scrollLeft + cards[0].offsetLeft;
     current = cards.reduce((best, c, i) => (Math.abs(c.offsetLeft - at) < Math.abs(cards[best].offsetLeft - at) ? i : best), 0);
-    dots.forEach((d, i) => (i === current ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+    tabs.forEach((t, i) => (i === current ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
+    const row = tabs[0].parentElement!;
+    row.scrollTo({ left: tabs[current].offsetLeft - row.clientWidth / 2 + tabs[current].offsetWidth / 2 });
     buttons.forEach((b) => (b.disabled = !cards[current + Number(b.dataset.step)]));
     // A video that slid away stops talking.
     cards.forEach((c, i) => i !== current && c.querySelector('video')?.pause());
@@ -226,12 +226,13 @@ const tools = [
 </script>
 
 <style>
-  .section > h2, .row { margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+  .section > h2, .row { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
 
   /* Intro */
   .hero { min-height: 100svh; display: grid; grid-template-columns: 1.35fr 1fr; gap: 2.5rem var(--gap); align-content: center; align-items: center; padding-block: 6rem 3rem; }
   .intro { display: grid; gap: 1.2rem; }
-  h1 { font-size: clamp(2.7rem, 6vw, 5rem); font-weight: 800; letter-spacing: -0.045em; }
+  h1 { font-size: clamp(3.9rem, min(10vw, 17svh), 8.5rem); font-weight: 800; line-height: 0.88; letter-spacing: -0.055em; }
+  h1 small { display: block; font-size: 0.32em; font-weight: 650; line-height: 1.5; letter-spacing: -0.03em; color: var(--text); }
   h1 span { display: block; color: var(--hue); }
   .tagline { font-size: clamp(1.15rem, 1.8vw, 1.45rem); font-weight: 600; letter-spacing: -0.015em; }
   .intro .lead { max-width: 46ch; }
@@ -277,9 +278,9 @@ const tools = [
   .wins { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
   .wins li { overflow: clip; }
   .wins img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 40%; }
-  .wins li:last-child img { filter: grayscale(1); }
   .wins div { display: grid; gap: 0.25rem; padding: 1.4rem 1.5rem 1.6rem; }
   .wins h3 { font-size: 1.6rem; }
+  .event a, details .name a, .stack h3 a, .tools a { display: inline-block; padding-block: 0.15rem; }
   .event { color: var(--hue); font-weight: 600; }
 
   /* Projects */
@@ -296,11 +297,11 @@ const tools = [
   .media img { aspect-ratio: 4 / 3; object-fit: cover; }
   .copy { display: grid; gap: 0.9rem; }
   .copy h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
-  .dots { display: flex; justify-content: center; margin-top: 1rem; }
-  .dots a { padding: 0.7rem 0.3rem; }
-  .dots a::before { content: ''; display: block; width: 0.6rem; height: 0.6rem; border-radius: 99px; background: var(--line); transition: width 0.4s var(--out), background 0.3s; }
-  .dots a[aria-current]::before { width: 1.8rem; background: var(--hue); }
-  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem var(--gap); margin-top: 2.5rem; }
+  .tabs { position: relative; display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; padding: 4px var(--edge); margin-bottom: 1.25rem; }
+  .tabs a { flex: none; padding: 0.55rem 1.05rem; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); font-size: 0.95rem; font-weight: 600; text-decoration: none; transition: background 0.3s, color 0.3s; }
+  .tabs a[aria-current] { background: var(--hue); border-color: var(--hue); color: var(--ink); }
+  .tools li { padding: 1.4rem 1.5rem; }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
   .tools a { font-weight: 650; font-size: 1.2rem; }
 
   /* Contests */
@@ -317,16 +318,24 @@ const tools = [
 
   .scene { width: 100%; margin-top: 1.75rem; border-radius: 1.25rem; }
 
-  /* Journey */
-  .banner { position: relative; margin-bottom: 1rem; border-radius: 1.25rem; overflow: clip; }
-  .banner img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 45%; }
-  .banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(20deg, rgb(13 20 27 / 0.9) 12%, transparent 55%); }
-  .banner h2 { position: absolute; z-index: 1; left: clamp(1.25rem, 3vw, 2.25rem); bottom: clamp(1.25rem, 3vw, 2rem); max-width: 11ch; }
+  /* Journey: the view first, then the list slides over it */
+  #journey { padding-top: 0; }
+  #journey > h2 { min-height: 82svh; display: grid; align-content: end; margin-bottom: 2rem; font-size: clamp(2.6rem, 6.4vw, 5.6rem); }
+  details { background: color-mix(in srgb, var(--surface) 96%, transparent); }
   details { margin-bottom: 1rem; }
   summary { display: flex; justify-content: space-between; align-items: baseline; padding: 1.2rem 1.5rem; cursor: pointer; font-weight: 700; font-size: 1.6rem; letter-spacing: -0.03em; }
   summary:hover span { color: var(--hue); }
   details ol { padding: 0 1.5rem 1.5rem; }
-  details li { display: grid; grid-template-columns: 8.5rem 1fr minmax(0, 14rem); gap: 0.1rem 1.5rem; align-items: baseline; padding-block: 0.7rem; }
+  details li { display: grid; grid-template-columns: 8.5rem 1fr minmax(0, 14rem); gap: 0.1rem 2.25rem; align-items: baseline; padding-block: 0.7rem; }
+  details li { position: relative; }
+  details li::before { content: ''; position: absolute; left: 8.95rem; top: 1.25rem; width: 0.6rem; height: 0.6rem; border-radius: 50%; border: 2px solid var(--deep); background: var(--surface); }
+  details .main::before { background: var(--hue); border-color: var(--hue); }
+  details ol { position: relative; }
+  details ol::before { content: ''; position: absolute; left: calc(1.5rem + 9.18rem); top: 1.5rem; bottom: 2.5rem; width: 2px; background: var(--deep); transform-origin: top; }
+  @supports (animation-timeline: view()) {
+    details ol::before { animation: fill linear both; animation-timeline: view(); animation-range: entry 0% exit 20%; }
+    @keyframes fill { from { scale: 1 0; } }
+  }
   details .name { font-weight: 550; }
   .main .name { font-weight: 700; font-size: 1.2rem; }
   details strong { color: var(--hue); font-weight: 650; }
@@ -340,13 +349,14 @@ const tools = [
     .proof { gap: 1.5rem; }
     .stack > li { grid-template-columns: minmax(0, 1fr); position: static; min-height: 0; }
     .stack img { aspect-ratio: 16 / 9; mask-image: linear-gradient(#000 65%, transparent); }
-    .banner img { aspect-ratio: 4 / 3; }
     .slide { align-items: start; align-content: start; }
     table { padding-inline: 1rem; }
     td b { display: block; }
     .drops { width: 4.4rem; }
     .drops i { width: 0.6rem; height: 0.6rem; }
-    details li { grid-template-columns: minmax(0, 1fr); }
+    details li { grid-template-columns: minmax(0, 1fr); padding-left: 1.4rem; }
+    details li::before { left: 0; top: 1.15rem; }
+    details ol::before { left: calc(1.5rem + 0.24rem); }
   }
   @media (max-width: 700px) { .wins { grid-template-columns: minmax(0, 1fr); } }
   @media (prefers-reduced-motion: reduce) {

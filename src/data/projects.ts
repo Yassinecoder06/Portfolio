@@ -5,6 +5,7 @@ import companion from '../assets/ia-companion.jpg';
 export const projects = [
   {
     id: 'smart-capex',
+    tab: 'Smart CapEx',
     title: 'Orange Smart CapEx',
     result: '1st place, Orange Summer Challenge Tunisia 2026',
     flow: [['Network data', 'Demand'], ['Map', 'Forecasts', 'Radio model'], ['Optimiser'], ['AI agent explains'], ['A human decides']],
@@ -17,6 +18,7 @@ export const projects = [
   },
   {
     id: 'picare',
+    tab: 'PiCare',
     title: 'PiCare',
     result: 'Finalist, HackCure 2026',
     image: picare,
@@ -30,6 +32,7 @@ export const projects = [
   },
   {
     id: 'signepourmoi',
+    tab: 'SignePourMoi',
     title: 'SignePourMoi',
     result: '4th place, IA Éthique 360',
     image: live,
@@ -44,6 +47,7 @@ export const projects = [
   },
   {
     id: 'nrtf',
+    tab: 'Factory energy',
     title: 'Energy intelligence for a factory',
     result: '3rd place, National Re-Tech Fusion 3.0',
     flow: [['Sensors', 'Invoices', 'Reports'], ['MQTT, Kalman', 'OCR and LLM'], ['One energy model'], ['Anomalies', 'Digital twin']],
@@ -60,6 +64,7 @@ export const projects = [
   },
   {
     id: 'hack-for-good',
+    tab: 'Driving style',
     title: 'Reading how someone drives',
     result: '1st place, Hack For Good 4.0',
     flow: [['OBD-II port', 'Camera'], ['Driving signals', 'Road view'], ['Neural network'], ['Calm', 'Normal', 'Aggressive']],
@@ -72,6 +77,7 @@ export const projects = [
   },
   {
     id: 'ia-companion',
+    tab: 'IA Companion',
     title: 'IA Companion',
     result: 'Education Week, IEEE Education Society',
     image: companion,
@@ -86,6 +92,7 @@ export const projects = [
   },
   {
     id: 'gods',
+    tab: 'Company texts',
     title: 'Sorting company texts',
     result: 'GODS 5.0, my first machine learning competition',
     flow: [['Company texts'], ['Word patterns', 'Language model'], ['CatBoost', 'Regression'], ['Final model'], ['Environment', 'Social', 'Governance', 'None']],
@@ -98,6 +105,7 @@ export const projects = [
   },
   {
     id: 'nutrifit',
+    tab: 'NutriFit',
     title: 'NutriFit',
     result: 'Seneca Hacks 2025, 48 hours at INSAT',
     flow: [['Body and level', 'Goal'], ['Fine-tuned T5'], ['Daily plan'], ['Meals', 'Workouts', 'Sleep']],
