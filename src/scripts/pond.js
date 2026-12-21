@@ -37,8 +37,11 @@ const surface = `#version 300 es
   }`;
 
 export function createPond(canvas, first, { rain = 1500 } = {}) {
-  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' });
+  // No graphics card: the still pictures are better than a slow pond.
+  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
   if (!gl || !gl.getExtension('EXT_color_buffer_float')) throw new Error('WebGL2 float targets are missing');
+  const card = gl.getExtension('WEBGL_debug_renderer_info');
+  if (card && /swiftshader|llvmpipe|softpipe|basic render/i.test(gl.getParameter(card.UNMASKED_RENDERER_WEBGL))) throw new Error('WebGL runs in software');
   const program = (source) => {
     const p = gl.createProgram();
     for (const [type, text] of [[gl.VERTEX_SHADER, quad], [gl.FRAGMENT_SHADER, source]]) {

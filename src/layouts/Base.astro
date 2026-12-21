@@ -90,6 +90,12 @@ const nav = [
           <li><a class="button" href="https://codeforces.com/profile/Yassine_Jemmali">Codeforces</a></li>
           <li><a class="button" href="https://www.facebook.com/yassine.jemmali.39/">Facebook</a></li>
         </ul>
+        <form class="card">
+          <label>Your name <input name="name" autocomplete="name" required /></label>
+          <label>Your message <textarea name="message" rows="4" required></textarea></label>
+          <button class="button" type="submit">Write the email</button>
+          <p role="status" hidden>Your mail app should open with the message ready. Nothing opened? <a target="_blank" rel="noopener">Use Gmail in the browser</a></p>
+        </form>
       </div>
     </footer>
   </body>
@@ -139,6 +145,20 @@ const nav = [
     } catch (error) { console.warn('The water stays still here.', error); }
   })();
 
+  // No server here: the form prepares the email, and the visitor sends it from their own address.
+  const form = document.querySelector<HTMLFormElement>('footer form')!;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const to = 'yassinejemmali45@gmail.com';
+    const subject = encodeURIComponent(`Message from ${data.get('name')}`);
+    const body = encodeURIComponent(`${data.get('message')}\n\n${data.get('name')}`);
+    const status = form.querySelector<HTMLElement>('[role=status]')!;
+    status.querySelector('a')!.href = `https://mail.google.com/mail/?view=cm&to=${to}&su=${subject}&body=${body}`;
+    status.hidden = false;
+    location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+  });
+
   const copy = document.querySelector<HTMLButtonElement>('.copy-mail')!;
   copy.hidden = !navigator.clipboard;
   copy.addEventListener('click', async () => {
@@ -154,7 +174,7 @@ const nav = [
   .water img:not(.on) { visibility: hidden; }
   .water [data-name='dawn'] { object-position: 62% 50%; }
   .water [data-name='terrace'] { object-position: 72% 50%; }
-  .water canvas { opacity: 0; transition: opacity 0.6s; }
+  .water canvas { object-fit: fill; opacity: 0; transition: opacity 0.6s; }
   .water canvas.ready { opacity: 1; }
   .water::after { content: ''; position: absolute; inset: 0; background: var(--bg); opacity: var(--depth); transition: opacity 0.9s; }
   .water::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgb(13 20 27 / 0.72), transparent 62%); }
@@ -189,11 +209,16 @@ const nav = [
   footer h2 { max-width: 20ch; font-size: clamp(2.6rem, 5.4vw, 4.8rem); color: #fff; }
   .mail { font-size: clamp(1.15rem, 2.2vw, 1.7rem); font-weight: 650; color: #fff; overflow-wrap: anywhere; }
   .foot .links { align-items: center; }
+  form { display: grid; gap: 1rem; width: min(100%, 31rem); padding: 1.5rem; margin-top: 0.5rem; background: var(--surface); }
+  label { display: grid; gap: 0.35rem; font-weight: 600; }
+  input, textarea { font: inherit; width: 100%; padding: 0.65rem 0.9rem; border: 1px solid #6b8592; border-radius: 0.75rem; background: var(--bg); color: var(--text); resize: vertical; }
+  form .button { justify-self: start; border: 0; font: inherit; font-weight: 650; cursor: pointer; }
   .copy-mail { font: inherit; font-weight: 650; cursor: pointer; padding: 0.45rem 1.1rem; border: 0; border-radius: 99px; background: var(--ink); color: #fff; }
   .copy-mail:hover { background: #fff; color: var(--ink); }
-  footer .button { background-color: var(--ink); color: #fff; }
-  footer .button:hover { color: var(--ink); }
+  .foot > ul .button { background-color: var(--ink); color: #fff; }
+  .foot > ul .button:hover { color: var(--ink); }
   @media (max-width: 430px) { nav { font-size: 0.8rem; gap: 0.6rem; } }
+  @media (max-width: 375px) { nav { font-size: 0.72rem; gap: 0.45rem; } .name { font-size: 1.2rem; } }
   @media (max-width: 900px) {
     .water::before { background: linear-gradient(transparent 10%, rgb(13 20 27 / 0.8) 55%); }
     footer::before { background: linear-gradient(rgb(16 32 64 / 0.92) 35%, transparent 80%); }
