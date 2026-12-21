@@ -97,8 +97,12 @@ const tools = [
     <ol class="stack">
       {experience.map((e, i) => (
         <li class="card" style={`--i:${i}`}>
-          <Image src={e.art} alt="" widths={[480, 800]} sizes="(max-width: 900px) 92vw, 460px" />
-          <div>
+          <div class="shot">
+            {e.flow ? <Flow rows={e.flow} label="The challenge" />
+              : e.logo ? <img src={e.logo.src} width={e.logo.width} height={e.logo.height} alt={e.alt} loading="lazy" class="logo" />
+              : <Image src={e.image} alt={e.alt!} widths={[480, 800, 1200]} sizes="(max-width: 900px) 92vw, 515px" />}
+          </div>
+          <div class="role">
             <p class="org">{e.org}</p>
             <h3>{e.href ? <a href={e.href}>{e.role}</a> : e.role}</h3>
             <p class="mono">{e.when}</p>
@@ -180,7 +184,7 @@ const tools = [
   </section>
 
   <section id="journey" class="section wrap" data-scene="terrace" data-depth="0.12">
-    <h2>The whole path,<br />in order</h2>
+    <h2>My whole path</h2>
     {journey.map(({ year, steps }, n) => (
       <details class="card" open={n === journey.length - 1}>
         <summary><span>{year}</span><small>{steps.length} steps</small></summary>
@@ -267,8 +271,10 @@ const tools = [
   /* Experience: each card slides over the one before */
   .stack { display: grid; gap: 1.5rem; }
   .stack > li { position: sticky; top: calc(6rem + var(--i) * 1.1rem); display: grid; grid-template-columns: 0.75fr 1fr; min-height: 21rem; overflow: clip; background: var(--surface); }
-  .stack > li > div { padding: clamp(1.4rem, 3vw, 2.25rem); align-self: center; }
-  .stack img { width: 100%; height: 100%; object-fit: cover; mask-image: linear-gradient(90deg, #000 65%, transparent); }
+  .stack .role { padding: clamp(1.4rem, 3vw, 2.25rem); align-self: center; }
+  .shot { position: relative; min-height: 100%; background: var(--bg); }
+  .shot > :global(*) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+  .shot > .logo { inset: 0 14%; width: 72%; object-fit: contain; }
   .org { font-weight: 750; font-size: 1.15rem; margin-bottom: 0.3rem; color: var(--hue); }
   .stack h3 { font-size: 1.5rem; }
   .points { display: grid; gap: 0.5rem; margin-block: 1.1rem 1.3rem; list-style: disc; padding-left: 1.1rem; }
@@ -348,7 +354,7 @@ const tools = [
     .proof, .contests, .slide, .tools { grid-template-columns: minmax(0, 1fr); }
     .proof { gap: 1.5rem; }
     .stack > li { grid-template-columns: minmax(0, 1fr); position: static; min-height: 0; }
-    .stack img { aspect-ratio: 16 / 9; mask-image: linear-gradient(#000 65%, transparent); }
+    .shot { aspect-ratio: 16 / 10; min-height: 0; }
     .slide { align-items: start; align-content: start; }
     table { padding-inline: 1rem; }
     td b { display: block; }
