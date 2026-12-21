@@ -3,13 +3,13 @@ import type { ImageMetadata } from 'astro';
 import { getImage, Image } from 'astro:assets';
 import { siCodeforces, siFacebook, siGithub } from 'simple-icons';
 import '../styles/global.css';
-import night from '../assets/art/pond-wide.png';
-import nightTall from '../assets/art/pond-tall.png';
-import court from '../assets/art/pond.png';
-import street from '../assets/art/street-cool.png';
-import terrace from '../assets/art/hero.png';
-import terraceTall from '../assets/art/hero-tall.png';
-import dawn from '../assets/art/dawn.png';
+import night from '../assets/backgrounds/night-pond-wide.png';
+import nightTall from '../assets/backgrounds/night-pond-tall.png';
+import court from '../assets/backgrounds/courtyard-pond.png';
+import street from '../assets/backgrounds/night-street.png';
+import terrace from '../assets/backgrounds/terrace-wide.png';
+import terraceTall from '../assets/backgrounds/terrace-tall.png';
+import pitch from '../assets/photos/smart-capex-pitch.jpg';
 
 interface Props {
   title: string;
@@ -103,7 +103,7 @@ const nav = [
           </p>
         </form>
         <div class="view">
-          <Image src={dawn} alt="" widths={[480, 800, 1344]} sizes="(max-width: 900px) 92vw, 580px" />
+          <Image src={pitch} alt="Pitching Orange Smart CapEx on stage at the Orange Summer Challenge 2026" widths={[480, 800, 1190]} sizes="(max-width: 900px) 92vw, 580px" />
           <ul class="links">
             {[
               ['GitHub', 'https://github.com/Yassinecoder06', siGithub.path],
@@ -241,7 +241,7 @@ const nav = [
   nav a[aria-current] { background-size: 100% 2px; }
   nav a:hover { color: var(--text); background-size: 100% 2px; }
 
-  /* Contact: calm and dark, the form on plain lines, the city in a frame. */
+  /* Contact: calm and dark, the form on plain lines, the pitch photo in a frame. */
   footer { position: relative; scroll-margin-top: -4rem; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; }
   .touch { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); padding-top: 6rem; }
   form { display: grid; gap: 1.4rem; align-content: start; }
@@ -263,7 +263,7 @@ const nav = [
   .copy-mail { font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; padding: 0.3rem 0.85rem; border: 1px solid var(--line); border-radius: 99px; background: none; color: var(--text); transition: border-color 0.25s; }
   .copy-mail:hover { border-color: var(--hue); }
   .view { display: flex; flex-direction: column; overflow: clip; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--surface); }
-  .view img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: cover; object-position: 68% 50%; }
+  .view img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: cover; object-position: 50% 42%; }
   .view .links { gap: 0.25rem 1.6rem; padding: 0.7rem 1.4rem; }
   .site { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-weight: 600; text-decoration: none; }
   .site svg { width: 1.15rem; fill: currentColor; }
@@ -278,7 +278,7 @@ const nav = [
   @media (max-width: 900px) {
     .water::before { background: linear-gradient(transparent 10%, rgb(13 20 27 / 0.8) 55%); }
     .touch { grid-template-columns: minmax(0, 1fr); padding-top: 5.5rem; }
-    .view img { flex: none; aspect-ratio: 16 / 10; }
+    .view img { flex: none; aspect-ratio: 5 / 4; object-position: 50% 35.5%; }
   }
   @media (max-width: 640px) {
     fieldset { gap: 0.35rem; }

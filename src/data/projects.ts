@@ -1,6 +1,8 @@
-import picare from '../assets/picare-node.jpg';
-import live from '../assets/signepourmoi-live.jpg';
-import companion from '../assets/ia-companion.jpg';
+import liveVideo from '../assets/videos/signepourmoi-demo.mp4';
+import companionVideo from '../assets/videos/ia-companion-demo.mp4';
+import picare from '../assets/photos/picare-bedside-node.jpg';
+import live from '../assets/videos/signepourmoi-demo-cover.jpg';
+import companion from '../assets/videos/ia-companion-demo-cover.jpg';
 
 export const projects = [
   {
@@ -36,7 +38,7 @@ export const projects = [
     title: 'SignePourMoi',
     result: '4th place, IA Éthique 360',
     image: live,
-    video: '/media/signepourmoi-live.mp4',
+    video: liveVideo,
     alt: 'A French government speech on the left. On the right, the SignePourMoi avatar signs it in French Sign Language, with subtitles',
     text: [
       'French goes in, as text, voice or film subtitles. A 3D avatar signs it in French Sign Language, with the movement of the hands and the grammar of the face.',
@@ -81,7 +83,7 @@ export const projects = [
     title: 'IA Companion',
     result: 'Education Week, IEEE Education Society',
     image: companion,
-    video: '/media/ia-companion.mp4',
+    video: companionVideo,
     alt: 'IA Companion demo: a wooden box of sensors controls light rays and logic gates in an Unreal Engine scene',
     text: [
       'A science lesson you can hold. A Raspberry Pi 3 sits in a wooden box with buttons, light sensors and a gyroscope. Turn the box, and the mirrors turn in an Unreal Engine scene until the light ray finds its way.',

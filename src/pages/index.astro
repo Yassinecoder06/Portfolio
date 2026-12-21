@@ -5,12 +5,12 @@ import Base from '../layouts/Base.astro';
 import Flow from '../components/Flow.astro';
 import { contests, experience, journey } from '../data/journey';
 import { projects } from '../data/projects';
-import stage from '../assets/yassine-stage.jpg';
-import osc from '../assets/osc-award.jpg';
-import hfg from '../assets/hack-for-good.jpg';
-import nrtf from '../assets/nrtf-award.jpg';
-import desk from '../assets/art/desk.png';
-import ctf from '../assets/ctf-award.jpg';
+import stage from '../assets/photos/yassine-on-stage.jpg';
+import osc from '../assets/photos/orange-summer-challenge-1st-place.jpg';
+import hfg from '../assets/photos/hack-for-good-1st-place.jpg';
+import nrtf from '../assets/photos/nrtf-3rd-place.jpg';
+import desk from '../assets/illustrations/contests-desk.png';
+import ctf from '../assets/photos/securinets-ctf-certificate.jpg';
 
 const posters = await Promise.all(projects.map((p) => p.image && getImage({ src: p.image, format: 'webp', width: 1200 })));
 

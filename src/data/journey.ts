@@ -1,8 +1,8 @@
 import type { Step } from '../components/Line.astro';
-import cim from '../assets/cim-logo.svg';
-import insat from '../assets/insat.jpg';
-import mentor from '../assets/orange-ai-hackathon.jpg';
-import logo from '../assets/smart-capex-logo.svg';
+import cim from '../assets/logos/cim.svg';
+import insat from '../assets/photos/insat-campus.jpg';
+import mentor from '../assets/photos/orange-ai-hackathon-screen.jpg';
+import logo from '../assets/logos/orange-smart-capex.svg';
 
 export const journey: { year: string; steps: Step[] }[] = [
   {

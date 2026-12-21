@@ -3,10 +3,11 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Line from '../../components/Line.astro';
 import { attempts } from '../../data/journey';
-import live from '../../assets/signepourmoi-live.jpg';
-import neutral from '../../assets/face-neutral.jpg';
-import yn from '../../assets/face-question-yn.jpg';
-import wh from '../../assets/face-question-wh.jpg';
+import liveVideo from '../../assets/videos/signepourmoi-demo.mp4';
+import live from '../../assets/videos/signepourmoi-demo-cover.jpg';
+import neutral from '../../assets/illustrations/avatar-face-statement.jpg';
+import yn from '../../assets/illustrations/avatar-face-yes-no-question.jpg';
+import wh from '../../assets/illustrations/avatar-face-open-question.jpg';
 
 const poster = await getImage({ src: live, format: 'webp', width: 1080 });
 
@@ -46,7 +47,7 @@ const faces = [
         <p class="links"><a class="button" href="https://forum.yassinejemmali.me">Open the live site</a><a class="button quiet" href="https://github.com/Yassinecoder06/Forum_Hackathon">See the code</a></p>
       </div>
       <figure class="frame">
-        <video src="/media/signepourmoi-live.mp4" poster={poster.src} width="1336" height="740" playsinline controls preload="none" aria-label="A French government speech signed by the avatar, with subtitles"></video>
+        <video src={liveVideo} poster={poster.src} width="1336" height="740" playsinline controls preload="none" aria-label="A French government speech signed by the avatar, with subtitles"></video>
         <figcaption class="mono">A government speech, signed from its subtitles. Automatic, not reviewed by a deaf signer</figcaption>
       </figure>
     </header>
