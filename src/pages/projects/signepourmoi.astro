@@ -1,0 +1,204 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Line from '../../components/Line.astro';
+import { attempts } from '../../data/journey';
+import live from '../../assets/signepourmoi-live.jpg';
+import neutral from '../../assets/face-neutral.jpg';
+import yn from '../../assets/face-question-yn.jpg';
+import wh from '../../assets/face-question-wh.jpg';
+
+const poster = await getImage({ src: live, format: 'webp', width: 1080 });
+
+const flow = [
+  ['French', 'Typed, spoken, or read from film subtitles'],
+  ['Sentence encoder', 'Turns the meaning into numbers'],
+  ['Generator', 'Writes the signing as a sequence of motion tokens'],
+  ['Pause model', 'Decides when the hands hold still'],
+  ['Refiners', 'Correct the fingers and bring the face to life'],
+  ['Avatar', 'A MetaHuman signs it live in the browser'],
+];
+const scores = [
+  ['Real interpreter', 21],
+  ['SignaGen, in the app', 23],
+  ['Stitched dictionary signs', 10],
+  ['Random guess', 3],
+] as const;
+const faces = [
+  [neutral, 'Statement', 'neutral face'],
+  [yn, 'Yes or no question', 'raised eyebrows'],
+  [wh, 'Open question', 'lowered eyebrows'],
+] as const;
+---
+
+<Base
+  title="SignePourMoi: French to French Sign Language, by Yassine Jemmali"
+  description="How we built a system that turns French into French Sign Language, signed by a 3D avatar: our own data, five failed attempts, and the model that worked."
+>
+  <article>
+    <header class="top">
+      <div class="title">
+        <h1>Teaching a machine to sign</h1>
+        <p class="lead">
+          SignePourMoi turns French into French Sign Language, signed by a 3D avatar. Every model runs on one laptop, with
+          nothing sent to the cloud.
+        </p>
+        <p class="links"><a class="button" href="https://forum.yassinejemmali.me">Open the live site</a><a class="button quiet" href="https://github.com/Yassinecoder06/Forum_Hackathon">See the code</a></p>
+      </div>
+      <figure class="frame">
+        <video src="/media/signepourmoi-live.mp4" poster={poster.src} width="1336" height="740" playsinline controls preload="none" aria-label="A French government speech signed by the avatar, with subtitles"></video>
+        <figcaption class="mono">A government speech, signed from its subtitles. Automatic, not reviewed by a deaf signer</figcaption>
+      </figure>
+    </header>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2>Why subtitles are not enough</h2>
+        <div class="text">
+          <p>For many deaf people, written French is a second language. Their first is sign language, and it is not French made with the hands. It has its own word order and its own grammar, carried by space, rhythm and the face.</p>
+          <p>That makes it a hard machine learning problem. Sign language has no common written form, so there is no text to translate into. For French Sign Language there is also very little data to learn from. We found no ready solution to copy.</p>
+        </div>
+      </div>
+      <div class="wrap faces">
+        {
+          faces.map(([img, name, how]) => (
+            <figure class="frame">
+              <Image src={img} alt={`The avatar’s eyes and brows: ${how}`} widths={[400, 640]} sizes="(max-width: 700px) 90vw, 400px" />
+              <figcaption>{name}: <span class="muted">{how}</span></figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2>First, we had to build the data</h2>
+        <div class="text">
+          <p>French government briefings are public, subtitled, and have an interpreter on screen. We turned them into a training set: 37,628 sentences, 93 hours of signing. We tracked 157 points on the body, hands and face in every frame, so the models only ever see moving points, never the video.</p>
+          <p>Then came the trap. An interpreter listens first and signs after, so the subtitle and the signing never line up. The delay is about three seconds, and it changes from one video to the next. Pair them naively and the model learns the wrong sentence for every movement.</p>
+          <p>So we trained a second model, the judge, to recognise which movement belongs to which sentence. It measured the delay in each video. Later it became our way to score everything else.</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <figure class="frame lag" tabindex="0">
+          <svg viewBox="0 0 900 190" role="img" aria-label="The signing for each sentence starts about three seconds after the spoken sentence.">
+            <text x="0" y="50">Speaker</text>
+            <text x="0" y="130">Interpreter</text>
+            <g class="say"><rect x="130" y="28" width="190" height="34" /><rect x="340" y="28" width="230" height="34" /><rect x="590" y="28" width="170" height="34" /></g>
+            <g class="sign"><rect x="250" y="108" width="190" height="34" /><rect x="460" y="108" width="230" height="34" /><rect x="710" y="108" width="170" height="34" /></g>
+            <path d="M130 62V170M250 142V170M130 165H250" />
+            <text x="262" y="171" class="amber">about 3 s</text>
+            <g class="in"><text x="142" y="50">Sentence 1</text><text x="352" y="50">Sentence 2</text><text x="602" y="50">Sentence 3</text><text x="262" y="130">Sentence 1</text><text x="472" y="130">Sentence 2</text><text x="722" y="130">Sentence 3</text></g>
+          </svg>
+          <figcaption class="mono">The same sentence, spoken then signed</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <div class="sticky">
+          <h2>Five attempts that stopped, one that went on</h2>
+          <p class="muted">Each one failed for a reason we could measure, and that reason shaped the next.</p>
+        </div>
+        <Line steps={attempts} />
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How a sentence becomes signing</h2>
+          <p class="muted">The idea that worked is to treat movement like language. We cut motion into small tokens, then train a transformer to write them, the way a language model writes words.</p>
+        </div>
+        <ol class="flow">
+          {flow.map(([name, text]) => <li><h3>{name}</h3><p class="muted">{text}</p></li>)}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2>Does the signing match the sentence?</h2>
+        <div class="text">
+          <p>We gave the judge 600 sentences it had never seen. For each movement, how often does it find the right sentence first?</p>
+          <dl class="scores">
+            {
+              scores.map(([name, value]) => (
+                <div class:list={{ ours: name.startsWith('SignaGen') }}>
+                  <dt>{name}</dt>
+                  <dd><span style={`width:${Math.round(value * 3.4)}%`} aria-hidden="true"></span>{value} in 100</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p>Our model scores level with a real interpreter on this test. That does not make it as good as one: the judge is our own model, and it only checks whether the movement fits the sentence. The next step is a review by deaf signers, who are the only ones who can say if it reads well.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2>From a skeleton to someone who signs</h2>
+        <div class="text">
+          <p>A correct movement can still look wrong on a character. Fingers bent backwards, forearms twisted like sweet wrappers, and hands passed through the body. We gave the avatar real joint limits, an elbow that works as a hinge, and learned finger depth. Impossible finger poses fell from 17.5% to 6.6%.</p>
+          <p>Then it had to be fast. We made the generator about five times faster with identical output, down to 0.05 seconds a sentence, and avatar preparation about ten times faster. That opened up live speech, films with subtitles, and augmented reality, where the avatar stands in the room and turns towards whoever is speaking.</p>
+          <aside>
+            <p>Bigger models did not solve this. Better data, and a way to measure being wrong, did.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <nav class="wrap back" aria-label="More"><a class="button quiet" href="/#projects">Back to all projects</a></nav>
+  </article>
+</Base>
+
+<style>
+  .top { display: grid; grid-template-columns: 1fr 1.25fr; gap: var(--gap); align-items: center; min-height: 100svh; padding: 7rem var(--edge) 4rem; }
+  .title h1 { font-size: clamp(2.8rem, 5.4vw, 4.8rem); }
+  .title { display: grid; gap: 1.5rem; }
+  .split { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 2rem var(--gap); }
+  .text { display: grid; gap: 1.2rem; }
+  .sticky { display: grid; gap: 1rem; align-self: start; position: sticky; top: 6rem; }
+  .faces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
+
+  .lag { margin-top: 3rem; padding: 1.5rem 1.5rem 0; overflow-x: auto; }
+  .lag figcaption { padding-inline: 0; }
+  .lag svg { width: 100%; min-width: 640px; }
+  .lag text { fill: var(--dim); font-size: 16px; }
+  .lag .in text { fill: var(--text); }
+  .lag .amber { fill: var(--hue); }
+  .lag path { stroke: var(--hue); fill: none; }
+  .say rect { fill: var(--line); }
+  .sign rect { fill: var(--deep); }
+
+  .flow { display: grid; grid-template-columns: repeat(6, 1fr); }
+  .flow li { border-top: 2px solid var(--hue); padding: 1.4rem 1rem 0 0; position: relative; display: grid; gap: 0.5rem; align-content: start; }
+  .flow li::before { content: ''; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--hue); }
+  .flow li:last-child { border-image: linear-gradient(var(--hue), var(--hue)) 1; }
+  .flow h3 { font-size: 1.1rem; }
+  .flow p { font-size: 0.98rem; line-height: 1.5; }
+
+  .scores { display: grid; gap: 0.9rem; margin-block: 0.5rem; }
+  .scores > div { display: grid; grid-template-columns: 13rem 1fr; align-items: center; gap: 1rem; }
+  .scores dd { display: flex; align-items: center; gap: 0.75rem; white-space: nowrap; }
+  .scores span { height: 1.4rem; background: var(--deep); }
+  .ours dt, .ours dd { color: var(--hue); font-weight: 500; }
+  .ours span { background: var(--hue); }
+
+  aside { border: 1px solid var(--hue); border-radius: 1.25rem; color: var(--hue); padding: 1.5rem 1.75rem; margin-top: 0.75rem; }
+  aside p { font-size: 1.4rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.02em; }
+  .back { padding-block: 0 3rem; }
+
+  @media (max-width: 900px) {
+    .top, .split { grid-template-columns: minmax(0, 1fr); }
+    .sticky { position: static; }
+    .faces { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; border-left: 2px solid var(--hue); }
+    .flow li { border-top: 0; padding: 0 0 1.75rem 1.5rem; }
+    .flow li::before { left: -7px; top: 5px; }
+    .scores > div { grid-template-columns: 1fr; gap: 0.3rem; }
+  }
+</style>

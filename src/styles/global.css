@@ -1,0 +1,78 @@
+@import '@fontsource-variable/geist';
+@import '@fontsource/ibm-plex-mono/400.css';
+
+
+@view-transition { navigation: auto; }
+
+:root {
+  --bg: #0d141b;
+  --surface: #141f29;
+  --raised: #1c2a35;
+  --line: #2b3b47;
+  --text: #eaf0f2;
+  --dim: #9baeb8;
+  --ink: #0d141b;
+  --hue: #84cbdc;
+  --deep: #3a8291;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --gap: clamp(1.5rem, 4vw, 4rem);
+  --edge: max(1.25rem, calc((100vw - 1200px) / 2));
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+  scrollbar-color: var(--line) var(--bg);
+  accent-color: var(--hue);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+::selection { background: var(--hue); color: var(--ink); }
+html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 4rem; }
+body {
+  margin: 0;
+  color: var(--text);
+  font: 400 1.0625rem/1.6 'Geist Variable', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-weight: 700; line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 6vw, 5rem); }
+h2 { font-size: clamp(2.1rem, 4.2vw, 3.5rem); }
+h3 { font-size: 1.4rem; line-height: 1.15; letter-spacing: -0.02em; }
+p { text-wrap: pretty; max-width: 62ch; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-color: var(--hue); text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
+a:hover { color: var(--hue); }
+:focus-visible { outline: 3px solid var(--hue); outline-offset: 4px; }
+
+.wrap { margin-inline: var(--edge); }
+.mono { font-family: var(--mono); font-size: 0.875rem; line-height: 1.6; color: var(--dim); }
+.muted { color: var(--dim); }
+.lead { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; }
+.result { color: var(--hue); font-weight: 650; font-size: 1.1rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.button {
+  display: inline-block; padding: 0.7rem 1.4rem; border-radius: 99px; color: var(--ink); background: radial-gradient(circle, var(--text) 50%, transparent 51%) center / 0 0 no-repeat var(--hue);
+  font-weight: 650; text-decoration: none; transition: background-size 0.6s var(--out);
+}
+.button:hover { background-size: 260% 900%; color: var(--ink); }
+.button.quiet { background-color: var(--raised); color: var(--text); }
+.button.quiet:hover { color: var(--ink); }
+.button:focus-visible { outline-offset: 3px; }
+/* A panel floating on the water. */
+.card { background: color-mix(in srgb, var(--surface) 90%, transparent); border: 1px solid var(--line); border-radius: 1.25rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tags li { border: 1px solid var(--line); border-radius: 99px; padding: 0.15rem 0.75rem; font-size: 0.9rem; color: var(--hue); }
+.frame { background: var(--surface); }
+.frame img, .frame video { width: 100%; }
+figcaption { padding: 0.75rem 1rem; }
+.section { padding-block: clamp(4.5rem, 10vw, 8.5rem); }
+.section-head { display: grid; gap: 1.2rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 99; background: var(--hue); color: var(--ink); padding: 0.6rem 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { background: var(--bg); scroll-behavior: auto; }
+  @view-transition { navigation: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

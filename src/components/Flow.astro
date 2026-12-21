@@ -1,0 +1,34 @@
+---
+// A small flat diagram: each row of boxes feeds the next one.
+interface Props { rows: string[][]; label: string }
+const { rows, label } = Astro.props;
+const W = 480, H = 400, h = 44;
+const y = (r: number) => 14 + (r * (H - h - 28)) / (rows.length - 1);
+const x = (r: number, i: number) => ((i + 0.5) * W) / rows[r].length;
+const w = (r: number) => (rows[r].length === 1 ? 220 : 148);
+const links = rows.slice(1).flatMap((row, r) => rows[r].flatMap((_, a) => row.map((_, b) => {
+  const [x1, y1, x2, y2] = [x(r, a), y(r) + h, x(r + 1, b), y(r + 1)];
+  return `M${x1} ${y1}C${x1} ${(y1 + y2) / 2} ${x2} ${(y1 + y2) / 2} ${x2} ${y2}`;
+})));
+---
+
+<svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${label}: ${rows.map((r) => r.join(', ')).join(', then ')}`}>
+  {links.map((d) => <><path d={d} /><path d={d} class="drop" pathLength="1" /></>)}
+  {rows.flatMap((row, r) => row.map((name, i) => (
+    <g class:list={{ last: r === rows.length - 1 }}>
+      <rect x={x(r, i) - w(r) / 2} y={y(r)} width={w(r)} height={h} rx="22" />
+      <text x={x(r, i)} y={y(r) + 28}>{name}</text>
+    </g>
+  )))}
+</svg>
+
+<style>
+  svg { display: block; width: 100%; height: 100%; padding: 1rem; }
+  path { fill: none; stroke: var(--line); stroke-width: 1.5; }
+  .drop { stroke: var(--hue); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.02 1; stroke-dashoffset: 0.02; animation: fall 3.6s linear infinite; }
+  rect { fill: var(--bg); stroke: var(--deep); stroke-width: 1.5; }
+  text { fill: var(--text); font-size: 16.5px; font-weight: 550; text-anchor: middle; }
+  .last rect { fill: var(--hue); stroke: none; }
+  .last text { fill: var(--ink); }
+  @keyframes fall { 70%, 100% { stroke-dashoffset: -1; } }
+</style>

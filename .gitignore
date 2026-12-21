@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+.env*
+.vercel
+.DS_Store
+
+# Demo footage stays out of Git until its publication is confirmed (Forum rules).
+public/media/signepourmoi-live.mp4
+src/assets/signepourmoi-live.jpg

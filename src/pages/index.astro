@@ -1,0 +1,343 @@
+---
+import * as icons from 'simple-icons';
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Flow from '../components/Flow.astro';
+import { contests, experience, journey } from '../data/journey';
+import { projects } from '../data/projects';
+import stage from '../assets/yassine-stage.jpg';
+import osc from '../assets/osc-award.jpg';
+import hfg from '../assets/hack-for-good.jpg';
+import nrtf from '../assets/nrtf-award.jpg';
+import ctf from '../assets/ctf-award.jpg';
+
+const posters = await Promise.all(projects.map((p) => p.image && getImage({ src: p.image, format: 'webp', width: 1200 })));
+
+const facts = [
+  ['2', 'first places since November 2025'],
+  ['400', 'problems solved on Codeforces'],
+  ['9th', 'of 399 teams at Securinets CTF'],
+  ['152nd', 'in Tunisia, Bac Mathematics 2024'],
+];
+
+const logos = [
+  ['Python', 'Pytorch', 'Scikitlearn', 'Opencv', 'Huggingface', 'Ollama', 'Langchain', 'Fastapi', 'Postgresql', 'Qdrant', 'Cplusplus', 'Flutter'],
+  ['Linux', 'Docker', 'Nginx', 'Githubactions', 'Cloudflare', 'Prometheus', 'Grafana', 'Git', 'Raspberrypi', 'Mqtt', 'Typescript', 'React'],
+].map((row) => row.map((name) => (icons as unknown as Record<string, { title: string; path: string }>)[`si${name}`]));
+
+const skills = [
+  ['Machine learning', 'Trained a sign language generator and the model that judges it. Forecasting, embeddings and vector search in other projects.'],
+  ['Computer vision', 'Body, hand and face tracking for SignePourMoi. Object detection for driving and games.'],
+  ['Agents and language models', 'Agents that use tools, ask before they act and run on local models.'],
+  ['Software engineering', 'Complete products, from database to interface, on web and mobile.'],
+  ['Linux, DevOps and CI/CD', 'I host my own services: containers, reverse proxies, tunnels, and pipelines that test every push.'],
+  ['Embedded and IoT', 'Sensors, buttons and voice on a Raspberry Pi, built to survive a lost connection.'],
+];
+
+const wins = [
+  { image: osc, place: '1st place', event: 'Orange Summer Challenge Tunisia', when: '4 Dec 2026', text: 'Smart CapEx, with OX4Labs. It now goes on to the international phase.', alt: 'The Smart CapEx team on stage with the winner’s cheque', href: '#smart-capex' },
+  { image: hfg, place: '1st place', event: 'Hack For Good 4.0', when: '26 Nov 2025', text: 'Reading how someone drives, from the car’s own signals and a camera.', alt: 'Team Beastars receiving the first place trophy at the Forum INSAT Entreprise', href: '#hack-for-good' },
+  { image: nrtf, place: '3rd place', event: 'National Re-Tech Fusion 3.0', when: '1 – 3 May 2026', text: 'Energy intelligence for a factory, from the sensors to the digital twin.', alt: 'Team Beastars holding the third place cheque', href: '#nrtf' },
+  { image: ctf, place: '9th of 399 teams', event: 'Securinets CTF Friendly', when: '24 – 27 Sep 2026', text: 'Team L society solved 186 security challenges.', alt: 'Certificate: L society finished 9th out of 399 teams with 45,004 points and 186 challenges solved' },
+];
+
+const tools = [
+  { name: 'Local Coder MCP', text: 'Turns any AI chat into a coding agent on your own machine. It must show proof before it says “done”.', href: 'https://github.com/Yassinecoder06/Local_Coder_MCP' },
+  { name: 'Muse', text: 'A self-hosted notes app with search by meaning and an assistant that acts on one sentence.', href: 'https://github.com/Yassinecoder06/Muse' },
+];
+---
+
+<Base
+  title="Yassine Jemmali, AI and software engineer"
+  description="Building intelligent systems. Engineering possibilities. AI, computer vision, software and DevOps projects by a software engineering student at INSAT, Tunis."
+>
+  <section class="hero wrap">
+    <div class="intro">
+      <h1>Hello, I’m <span>Yassine Jemmali</span></h1>
+      <p class="tagline">Building intelligent systems. Engineering possibilities.</p>
+      <p class="lead">I’m a software engineering student at INSAT in Tunis. I work on applied AI, computer vision, and the Linux servers that keep them running. I like problems where nobody can hand you the answer.</p>
+      <div class="links">
+        <a class="button" href="#projects">View my work</a>
+        <a class="button quiet" href="#contact">Contact me</a>
+        <a class="icon" href="https://github.com/Yassinecoder06" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d={icons.siGithub.path} /></svg></a>
+        <a class="icon" href="https://codeforces.com/profile/Yassine_Jemmali" aria-label="Codeforces"><svg viewBox="0 0 24 24"><path d={icons.siCodeforces.path} /></svg></a>
+        <a class="icon" href="https://www.facebook.com/yassine.jemmali.39/" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d={icons.siFacebook.path} /></svg></a>
+      </div>
+    </div>
+    <div class="portrait">
+      <i></i><i></i><i></i>
+      <Image src={stage} alt="Yassine Jemmali speaking into a microphone on stage" widths={[400, 620]} sizes="(max-width: 900px) 60vw, 380px" loading="eager" />
+    </div>
+    <dl class="facts">
+      {facts.map(([n, text]) => <div class="card"><dt>{text}</dt><dd>{n}</dd></div>)}
+    </dl>
+  </section>
+
+  <section id="skills" class="section">
+    <h2 class="wrap">Skills</h2>
+    <div class="strip">
+      {logos.map((row) => (
+        <div class="lane">
+          {[false, true].map((copy) => (
+            <ul aria-hidden={copy ? 'true' : undefined}>
+              {row.map((l) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={l.path} /></svg>{l.title}</li>)}
+            </ul>
+          ))}
+        </div>
+      ))}
+    </div>
+    <dl class="wrap proof">
+      {skills.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+    </dl>
+  </section>
+
+  <section id="experience" class="section wrap">
+    <h2>Experience</h2>
+    <ol class="stack">
+      {experience.map((e, i) => (
+        <li class="card" style={`--i:${i}`}>
+          <p class="org">{e.org}</p>
+          <div>
+            <h3>{e.href ? <a href={e.href}>{e.role}</a> : e.role}</h3>
+            <p class="mono">{e.when}</p>
+            <ul class="points">{e.points.map((t) => <li>{t}</li>)}</ul>
+            <ul class="tags">{e.tags.map((t) => <li>{t}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="highlights" class="section wrap">
+    <h2>Highlights</h2>
+    <ul class="wins">
+      {wins.map((w) => (
+        <li class="card">
+          <Image src={w.image} alt={w.alt} widths={[480, 800]} sizes="(max-width: 700px) 92vw, 580px" />
+          <div>
+            <h3>{w.place}</h3>
+            <p class="event">{w.href ? <a href={w.href}>{w.event}</a> : w.event}</p>
+            <p class="mono">{w.when}</p>
+            <p class="muted">{w.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="wrap row">
+      <h2>Projects</h2>
+      <div class="arrows">
+        <button type="button" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
+        <button type="button" data-step="1" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+      </div>
+    </div>
+    <div class="slides" id="slides" tabindex="0" role="region" aria-label="Projects, scroll sideways">
+      {projects.map((p, i) => (
+        <article class="card slide" id={p.id}>
+          <div class="media">
+            {p.flow ? <Flow rows={p.flow} label={`How ${p.title} works`} />
+              : p.video ? <video src={p.video} poster={posters[i]!.src} width={p.image.width} height={p.image.height} controls playsinline preload="none" aria-label={p.alt} />
+              : <Image src={p.image} alt={p.alt!} widths={[480, 800, 1200]} sizes="(max-width: 900px) 88vw, 580px" />}
+          </div>
+          <div class="copy">
+            <h3>{p.title}</h3>
+            <p class="result">{p.result}</p>
+            {p.text.map((t) => <p>{t}</p>)}
+            <ul class="tags">{p.parts.map((x) => <li>{x}</li>)}</ul>
+            <p class="links">{p.links.map(([label, href], n) => <a class:list={['button', { quiet: n > 0 }]} href={href}>{label}</a>)}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="wrap dots">{projects.map((p) => <a href={`#${p.id}`} aria-label={p.title}></a>)}</div>
+    <ul class="wrap tools">
+      {tools.map((t) => <li><a href={t.href}>{t.name}</a><p class="muted">{t.text}</p></li>)}
+    </ul>
+  </section>
+
+  <section id="contests" class="section wrap contests">
+    <div>
+      <h2>Competitive programming</h2>
+      <p>I started on Codeforces in the summer of 2025 out of curiosity, and it became a habit. In the 2025–26 season I competed with my team, Kabout_beloté. Each drop is a problem we solved.</p>
+    </div>
+    <table class="card">
+      <thead><tr><th scope="col">Contest</th><th scope="col">Solved</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        {contests.map((c) => (
+          <tr>
+            <th scope="row">{c.name} <small>{c.host}</small></th>
+            <td><b>{c.solved}</b><span class="drops" aria-hidden="true">{Array.from({ length: c.solved }, () => <i />)}</span></td>
+            <td>{c.result || 'Took part'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section id="journey" class="section wrap">
+    <h2>The whole path, in order</h2>
+    {journey.map(({ year, steps }, n) => (
+      <details class="card" open={n === journey.length - 1}>
+        <summary><span>{year}</span><small>{steps.length} steps</small></summary>
+        <ol>
+          {steps.map((s) => (
+            <li class={s.kind}>
+              <span class="mono">{s.when}</span>
+              <div>
+                <p class="name">{s.href ? <a href={s.href}>{s.title}</a> : s.title}</p>
+                {s.text && <p class="muted">{s.text}</p>}
+              </div>
+              {s.result && <strong>{s.result}</strong>}
+            </li>
+          ))}
+        </ol>
+      </details>
+    ))}
+  </section>
+</Base>
+
+<script>
+  const slides = document.getElementById('slides')!;
+  const cards = [...slides.children] as HTMLElement[];
+  const dots = [...document.querySelectorAll('.dots a')];
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-step]');
+  let current = 0;
+  const go = (i: number) => slides.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft });
+  const mark = () => {
+    const at = slides.scrollLeft + cards[0].offsetLeft;
+    current = cards.reduce((best, c, i) => (Math.abs(c.offsetLeft - at) < Math.abs(cards[best].offsetLeft - at) ? i : best), 0);
+    dots.forEach((d, i) => (i === current ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+    buttons.forEach((b) => (b.disabled = !cards[current + Number(b.dataset.step)]));
+    // A video that slid away stops talking.
+    cards.forEach((c, i) => i !== current && c.querySelector('video')?.pause());
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => go(current + Number(b.dataset.step))));
+  slides.addEventListener('scroll', mark, { passive: true });
+  mark();
+</script>
+
+<style>
+  .section > h2, .row { margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+
+  /* Intro */
+  .hero { min-height: 100svh; display: grid; grid-template-columns: 1.35fr 1fr; gap: 2.5rem var(--gap); align-content: center; align-items: center; padding-block: 6rem 3rem; }
+  .intro { display: grid; gap: 1.2rem; }
+  h1 { font-size: clamp(2.7rem, 6vw, 5rem); font-weight: 800; letter-spacing: -0.045em; }
+  h1 span { display: block; color: var(--hue); }
+  .tagline { font-size: clamp(1.15rem, 1.8vw, 1.45rem); font-weight: 600; letter-spacing: -0.015em; }
+  .intro .lead { max-width: 46ch; }
+  .intro .links { align-items: center; margin-top: 0.5rem; }
+  .icon { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; }
+  .icon svg { width: 1.4rem; fill: currentColor; }
+  .portrait { position: relative; justify-self: center; width: min(100%, 23rem); aspect-ratio: 1; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 12%; border-radius: 50%; border: 2px solid var(--hue); }
+  .portrait i { position: absolute; inset: 0; border: 1.5px solid var(--hue); border-radius: 50%; animation: ripple 6s linear infinite backwards; }
+  .portrait i:nth-child(2) { animation-delay: 2s; }
+  .portrait i:nth-child(3) { animation-delay: 4s; }
+  @keyframes ripple { from { opacity: 0.7; } to { scale: 1.42; opacity: 0; } }
+  .facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1rem; }
+  .facts div { display: flex; flex-direction: row-reverse; align-items: center; justify-content: flex-end; gap: 0.8rem; padding: 0.8rem 1.25rem; border-radius: 99px; }
+  .facts dd { font-weight: 750; font-size: 1.6rem; letter-spacing: -0.04em; color: var(--hue); }
+  .facts dt { font-size: 0.9rem; line-height: 1.25; }
+
+  /* Skills */
+  .strip { display: grid; gap: 1.5rem; overflow: clip; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .lane { display: flex; width: max-content; animation: drift 48s linear infinite; }
+  .lane:nth-child(2) { animation-direction: reverse; }
+  .strip:hover .lane { animation-play-state: paused; }
+  .lane ul { display: flex; }
+  .lane li { display: grid; justify-items: center; gap: 0.6rem; width: 8.5rem; font-size: 0.92rem; color: var(--dim); }
+  .lane svg { width: 2.4rem; height: 2.4rem; fill: var(--text); transition: fill 0.3s; }
+  .lane li:hover svg { fill: var(--hue); }
+  @keyframes drift { to { transform: translateX(-50%); } }
+  .proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem var(--gap); margin-top: 3.5rem; }
+  .proof dt { font-weight: 650; font-size: 1.15rem; margin-bottom: 0.3rem; }
+  .proof dd { color: var(--dim); }
+
+  /* Experience: each card slides over the one before */
+  .stack { display: grid; gap: 1.5rem; }
+  .stack > li { position: sticky; top: calc(6rem + var(--i) * 1.1rem); display: grid; grid-template-columns: 15rem 1fr; gap: var(--gap); min-height: 19rem; padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--surface); }
+  .org { font-weight: 750; font-size: 1.7rem; line-height: 1.1; letter-spacing: -0.03em; color: var(--hue); }
+  .stack h3 { font-size: 1.5rem; }
+  .points { display: grid; gap: 0.5rem; margin-block: 1.1rem 1.3rem; list-style: disc; padding-left: 1.1rem; }
+  .points li::marker { color: var(--hue); }
+
+  /* Highlights */
+  .wins { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .wins li { overflow: clip; }
+  .wins img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 40%; }
+  .wins li:last-child img { filter: grayscale(1); }
+  .wins div { display: grid; gap: 0.25rem; padding: 1.4rem 1.5rem 1.6rem; }
+  .wins h3 { font-size: 1.6rem; }
+  .event { color: var(--hue); font-weight: 600; }
+
+  /* Projects */
+  .row { display: flex; justify-content: space-between; align-items: end; }
+  .arrows { display: flex; gap: 0.6rem; }
+  button { width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid var(--hue); background: var(--bg); color: var(--hue); display: grid; place-items: center; cursor: pointer; transition: background 0.25s, color 0.25s; }
+  button:hover:not(:disabled) { background: var(--hue); color: var(--ink); }
+  button:disabled { opacity: 0.35; cursor: default; }
+  button svg { width: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .slides { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-inline: var(--edge); scroll-padding-inline: var(--edge); scrollbar-width: none; }
+  .slide { flex: 0 0 calc(100vw - 2 * var(--edge)); max-width: 1200px; scroll-snap-align: start; scroll-margin-top: 9rem; display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(1.5rem, 3vw, 2.75rem); align-items: center; padding: clamp(1.1rem, 2.4vw, 2rem); background: var(--surface); }
+  .media { border-radius: 0.75rem; overflow: clip; background: var(--bg); }
+  .media img, .media video { width: 100%; }
+  .media img { aspect-ratio: 4 / 3; object-fit: cover; }
+  .copy { display: grid; gap: 0.9rem; }
+  .copy h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+  .dots { display: flex; justify-content: center; margin-top: 1rem; }
+  .dots a { padding: 0.7rem 0.3rem; }
+  .dots a::before { content: ''; display: block; width: 0.6rem; height: 0.6rem; border-radius: 99px; background: var(--line); transition: width 0.4s var(--out), background 0.3s; }
+  .dots a[aria-current]::before { width: 1.8rem; background: var(--hue); }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem var(--gap); margin-top: 2.5rem; }
+  .tools a { font-weight: 650; font-size: 1.2rem; }
+
+  /* Contests */
+  .contests { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem var(--gap); align-items: start; }
+  .contests h2 { margin-bottom: 1.2rem; }
+  table { border-collapse: separate; border-spacing: 0; width: 100%; text-align: left; padding: 0.6rem 1.5rem; }
+  th, td { padding: 0.8rem 0.8rem 0.8rem 0; border-top: 1px solid var(--line); }
+  thead th { border: 0; font-weight: 500; color: var(--dim); }
+  tbody th { font-weight: 600; }
+  small { font-size: 0.9rem; font-weight: 400; color: var(--dim); }
+  td b { display: inline-block; width: 1.9rem; font-variant-numeric: tabular-nums; }
+  .drops { display: inline-flex; flex-wrap: wrap; gap: 0.22rem; }
+  .drops i { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--hue); }
+
+  /* Journey */
+  details { margin-bottom: 1rem; }
+  summary { display: flex; justify-content: space-between; align-items: baseline; padding: 1.2rem 1.5rem; cursor: pointer; font-weight: 700; font-size: 1.6rem; letter-spacing: -0.03em; }
+  summary:hover span { color: var(--hue); }
+  details ol { padding: 0 1.5rem 1.5rem; }
+  details li { display: grid; grid-template-columns: 8.5rem 1fr minmax(0, 14rem); gap: 0.1rem 1.5rem; align-items: baseline; padding-block: 0.7rem; }
+  details .name { font-weight: 550; }
+  .main .name { font-weight: 700; font-size: 1.2rem; }
+  details strong { color: var(--hue); font-weight: 650; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: minmax(0, 1fr); padding-top: 5.5rem; }
+    .portrait { width: 13rem; grid-row: 1; }
+    .facts { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .facts div { flex-direction: column-reverse; align-items: start; gap: 0.1rem; border-radius: 1.25rem; padding: 0.8rem 1rem; }
+    .proof, .contests, .slide, .tools { grid-template-columns: minmax(0, 1fr); }
+    .proof { gap: 1.5rem; }
+    .stack > li { grid-template-columns: minmax(0, 1fr); gap: 1rem; position: static; min-height: 0; }
+    .slide { align-items: start; align-content: start; }
+    table { padding-inline: 1rem; }
+    td b { display: block; }
+    .drops { width: 4.4rem; }
+    .drops i { width: 0.6rem; height: 0.6rem; }
+    details li { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 700px) { .wins { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) {
+    .slides { scroll-behavior: auto; }
+    .lane { width: auto; justify-content: center; }
+    .lane ul { flex-wrap: wrap; justify-content: center; row-gap: 1.2rem; }
+    .lane ul + ul { display: none; }
+    .portrait i { opacity: 0.3; }
+    .portrait i:nth-child(1) { scale: 1.12; } .portrait i:nth-child(2) { scale: 1.24; } .portrait i:nth-child(3) { scale: 1.36; }
+  }
+</style>
