@@ -275,6 +275,7 @@ const tools = [
   .shot { position: relative; min-height: 100%; background: var(--bg); }
   .shot > :global(*) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
   @media (min-width: 901px) and (min-height: 640px) { .stack > li { position: sticky; top: calc(6rem + var(--i) * 1.1rem); } }
+  @media (min-width: 641px) and (max-width: 900px) { .scene { aspect-ratio: 21 / 9; object-fit: cover; } }
   @media (min-width: 641px) and (max-width: 1200px) { .stack > li { grid-template-columns: 1fr 1fr; } }
   .shot > :global(.whole) { object-fit: contain; object-position: center; background: #dcdddc; }
   .shot > .logo { inset: 0 14%; width: 72%; object-fit: contain; object-position: center; }
@@ -356,7 +357,6 @@ const tools = [
     .facts div { flex-direction: column-reverse; align-items: start; gap: 0.1rem; border-radius: 1.25rem; padding: 0.8rem 1rem; }
     .contests { grid-template-columns: minmax(0, 1fr); }
     .proof { grid-template-columns: 1fr 1fr; }
-    .scene { aspect-ratio: 21 / 9; object-fit: cover; }
     details li { grid-template-columns: minmax(0, 1fr); padding-left: 1.4rem; }
     details li::before { left: 0; top: 1.15rem; }
     details ol::before { left: calc(1.5rem + 0.24rem); }
@@ -367,7 +367,6 @@ const tools = [
     .stack > li { min-height: 0; }
     .shot { aspect-ratio: 4 / 3; min-height: 0; }
     .slide { align-items: start; align-content: start; }
-    .scene { aspect-ratio: auto; }
     table { padding-inline: 1rem; }
     td b { display: block; }
     .drops { width: 4.4rem; }

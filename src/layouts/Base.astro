@@ -33,6 +33,13 @@ const person = {
   affiliation: { '@type': 'CollegeOrUniversity', name: 'INSAT, Tunis' },
   sameAs: ['https://github.com/Yassinecoder06', 'https://codeforces.com/profile/Yassine_Jemmali', 'https://www.facebook.com/yassine.jemmali.39/'],
 };
+// What a visitor can pick in the contact form: button, end of the title, hint in the message box.
+const topics = [
+  ['Internship', 'an internship', 'What is the team working on, and when does it start?'],
+  ['Project', 'a project', 'What do you want to build?'],
+  ['Idea', 'an idea', 'What is the idea, even if it is not finished?'],
+  ['Just a chat', 'anything', 'What is on your mind?'],
+];
 const nav = [
   ['Skills', '/#skills'],
   ['Experience', '/#experience'],
@@ -81,9 +88,13 @@ const nav = [
     <footer id="contact" data-scene="terrace" data-depth="0.9">
       <div class="wrap touch">
         <form>
-          <h2>Have a hard problem?<br />Write to me.</h2>
+          <h2>Let’s talk about<br /><span class="topic">{topics[0][1]}</span></h2>
+          <fieldset>
+            <legend>Pick a subject</legend>
+            {topics.map(([name, end, hint], i) => <label><input type="radio" name="topic" value={name} data-end={end} data-hint={hint} checked={i === 0} />{name}</label>)}
+          </fieldset>
           <label>Your name <input name="name" autocomplete="name" placeholder="Enter your name" required /></label>
-          <label>Your message <textarea name="message" rows="3" placeholder="Tell me about it" required></textarea></label>
+          <label>Your message <textarea name="message" rows="3" placeholder={topics[0][2]} required></textarea></label>
           <button class="button" type="submit">Write the email</button>
           <p role="status" hidden>Your mail app should open with the message ready. Nothing opened? <a target="_blank" rel="noopener">Use Gmail in the browser</a></p>
           <p class="links">
@@ -153,11 +164,22 @@ const nav = [
 
   // No server here: the form prepares the email, and the visitor sends it from their own address.
   const form = document.querySelector<HTMLFormElement>('footer form')!;
+  const topic = form.querySelector<HTMLElement>('.topic')!;
+  const pick = () => {
+    const { end, hint } = form.querySelector<HTMLInputElement>('[name=topic]:checked')!.dataset;
+    form.querySelector('textarea')!.placeholder = hint!;
+    if (topic.textContent === end) return;
+    topic.textContent = end!;
+    topic.getAnimations().forEach((a) => a.cancel());
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) topic.animate({ clipPath: ['inset(-10% 100% -25% 0)', 'inset(-10% 0 -25% 0)'] }, { duration: 450, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+  };
+  form.querySelector('fieldset')!.addEventListener('change', pick);
+  pick(); // the browser may bring back an earlier choice
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const data = new FormData(form);
     const to = 'yassinejemmali45@gmail.com';
-    const subject = encodeURIComponent(`Message from ${data.get('name')}`);
+    const subject = encodeURIComponent(`${data.get('topic')}: message from ${data.get('name')}`);
     const body = encodeURIComponent(`${data.get('message')}\n\n${data.get('name')}`);
     const status = form.querySelector<HTMLElement>('[role=status]')!;
     status.querySelector('a')!.href = `https://mail.google.com/mail/?view=cm&to=${to}&su=${subject}&body=${body}`;
@@ -223,7 +245,14 @@ const nav = [
   footer { position: relative; scroll-margin-top: -4rem; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; }
   .touch { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); padding-top: 6rem; }
   form { display: grid; gap: 1.4rem; align-content: start; }
-  form h2 { margin-bottom: 0.6rem; }
+  .topic { display: inline-block; color: var(--hue); }
+  fieldset { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; border: 0; }
+  legend { position: absolute; clip-path: inset(50%); }
+  fieldset label { position: relative; place-content: center; min-height: 2.75rem; padding-inline: 1.05rem; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); font-size: 0.95rem; cursor: pointer; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+  fieldset label:hover { border-color: var(--hue); }
+  fieldset label:has(:checked) { background: var(--hue); border-color: var(--hue); color: var(--ink); }
+  fieldset label:has(:focus-visible) { outline: 3px solid var(--hue); outline-offset: 3px; }
+  fieldset input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
   label { display: grid; font-weight: 600; }
   input, textarea { font: inherit; font-weight: 450; width: 100%; padding: 0.7rem 0; border: 0; border-bottom: 1px solid var(--dim); border-radius: 0; background: none; color: var(--text); resize: vertical; transition: border-color 0.25s; }
   ::placeholder { color: var(--dim); opacity: 1; }
@@ -252,6 +281,8 @@ const nav = [
     .view img { flex: none; aspect-ratio: 16 / 10; }
   }
   @media (max-width: 640px) {
+    fieldset { gap: 0.35rem; }
+    fieldset label { padding-inline: 0.7rem; font-size: 0.9rem; }
     .view .links { justify-content: space-between; column-gap: 0.5rem; padding-inline: 1rem; font-size: 0.95rem; }
     .site { gap: 0.35rem; }
     .end { justify-content: space-between; column-gap: 1rem; }
