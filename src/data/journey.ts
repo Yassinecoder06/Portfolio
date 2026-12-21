@@ -1,5 +1,5 @@
 import type { Step } from '../components/Line.astro';
-import cim from '../assets/cim-site.jpg';
+import cim from '../assets/cim-logo.svg';
 import insat from '../assets/insat.jpg';
 import mentor from '../assets/orange-ai-hackathon.jpg';
 import logo from '../assets/smart-capex-logo.svg';
@@ -72,7 +72,7 @@ export const attempts: Step[] = [
 // Roles, oldest first.
 export const experience = [
   { org: 'INSAT', image: insat, alt: 'The INSAT building in Tunis', role: 'Software engineering student', when: 'Sep 2024 – now', points: ['Entered after a Baccalauréat in Mathematics with 18.62 out of 20, ranked 152nd in Tunisia', 'Two finals in a row at the hackathons of Junior Entreprise INSAT', 'Competitive programming, security contests and side projects all along'], tags: ['Algorithms', 'Software design', 'Machine learning'] },
-  { org: 'CIM INSAT', image: cim, alt: 'The CIM website, with a 3D bike in separate parts', role: 'Club website', when: 'Aug 2026', points: ['Built the public site of the INSAT maintenance club', 'A 3D bike takes itself apart as you scroll'], tags: ['Web', '3D', 'Vercel'], href: 'https://cim-insat.vercel.app' },
+  { org: 'CIM INSAT', logo: cim, alt: 'CIM logo, Club INSAT Maintenance', role: 'Club website', when: 'Aug 2026', points: ['Built the public site of the INSAT maintenance club', 'A 3D bike takes itself apart as you scroll'], tags: ['Web', '3D', 'Vercel'], href: 'https://cim-insat.vercel.app' },
   { org: 'Orange Digital Center', logo, alt: 'Orange Smart CapEx logo', role: 'AI intern', when: 'Jul 2026 – Dec 2026', points: ['Worked on Smart CapEx, a platform that helps Orange Tunisia decide where to invest in its mobile network', 'Learned the telecom field beside Orange’s own teams', 'Pitched it with the team to more than 200 people and won the national final'], tags: ['Forecasting', 'Optimisation', 'AI agents', 'Docker'], href: '#smart-capex' },
-  { org: 'Orange AI Hackathon', image: mentor, alt: 'The stage screen of the Orange AI Hackathon: AI for Telecom Innovation, with the Orange Digital Center, IEEE Tunisia Section and AWS logos', role: 'AI mentor', when: '13 – 16 Dec 2026', points: ['Explained the challenge to more than 30 teams and helped them through it', 'Took part in the technical evaluation', 'The problem: link network quality, complaints and churn to decide which customers to help first', 'Teams built on AWS: data on Amazon S3, CPU and GPU machines on EC2'], tags: ['Mentoring', 'AWS', 'Amazon S3', 'Amazon EC2', 'Machine learning'] },
+  { org: 'Orange AI Hackathon', image: mentor, whole: true, alt: 'The stage screen of the Orange AI Hackathon: AI for Telecom Innovation, with the Orange Digital Center, IEEE Tunisia Section and AWS logos', role: 'AI mentor', when: '13 – 16 Dec 2026', points: ['Explained the challenge to more than 30 teams and helped them through it', 'Took part in the technical evaluation', 'The problem: link network quality, complaints and churn to decide which customers to help first', 'Teams built on AWS: data on Amazon S3, CPU and GPU machines on EC2'], tags: ['Mentoring', 'AWS', 'Amazon S3', 'Amazon EC2', 'Machine learning'] },
 ];
