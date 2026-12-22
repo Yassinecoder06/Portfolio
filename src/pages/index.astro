@@ -3,13 +3,12 @@ import * as icons from 'simple-icons';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Flow from '../components/Flow.astro';
-import { contests, experience, journey } from '../data/journey';
+import { activity, contests, experience, journey } from '../data/journey';
 import { projects } from '../data/projects';
 import stage from '../assets/photos/yassine-on-stage.jpg';
 import osc from '../assets/photos/orange-summer-challenge-1st-place.jpg';
 import hfg from '../assets/photos/hack-for-good-1st-place.jpg';
 import nrtf from '../assets/photos/nrtf-3rd-place.jpg';
-import desk from '../assets/illustrations/contests-desk.png';
 import ctf from '../assets/photos/securinets-ctf-certificate.jpg';
 
 const facts = [
@@ -50,7 +49,7 @@ const tools = [
   title="Yassine Jemmali, AI and software engineer"
   description="Building intelligent systems. Engineering possibilities. AI, computer vision, software and DevOps projects by a software engineering student at INSAT, Tunis."
 >
-  <section class="hero wrap" data-scene="night" data-depth="0.05">
+  <section class="hero wrap" data-scene="tree" data-depth="0.05">
     <div class="intro">
       <h1><small>Hello, I’m</small> <span>Yassine</span> <span>Jemmali</span></h1>
       <p class="tagline">Building intelligent systems. Engineering possibilities.</p>
@@ -73,7 +72,7 @@ const tools = [
     </dl>
   </section>
 
-  <section id="skills" class="section" data-scene="night" data-depth="0.72">
+  <section id="skills" class="section" data-scene="tree" data-depth="0.72">
     <h2 class="wrap">Skills</h2>
     <div class="strip">
       {logos.map((row) => (
@@ -91,7 +90,7 @@ const tools = [
     </dl>
   </section>
 
-  <section id="experience" class="section wrap" data-scene="court" data-depth="0.45">
+  <section id="experience" class="section wrap" data-scene="harbour" data-depth="0.45">
     <h2>Experience</h2>
     <ol class="stack">
       {experience.map((e, i) => (
@@ -112,7 +111,7 @@ const tools = [
     </ol>
   </section>
 
-  <section id="highlights" class="section wrap" data-scene="court" data-depth="0.45">
+  <section id="highlights" class="section wrap" data-scene="harbour" data-depth="0.45">
     <h2>Highlights</h2>
     <ul class="wins">
       {wins.map((w) => (
@@ -129,7 +128,7 @@ const tools = [
     </ul>
   </section>
 
-  <section id="projects" class="section" data-scene="street" data-depth="0.5">
+  <section id="projects" class="section" data-scene="tower" data-depth="0.5">
     <div class="wrap row">
       <h2>Projects</h2>
       <div class="arrows">
@@ -160,11 +159,14 @@ const tools = [
     </ul>
   </section>
 
-  <section id="contests" class="section wrap contests" data-scene="street" data-depth="0.74">
+  <section id="contests" class="section wrap contests" data-scene="tower" data-depth="0.74">
     <div>
       <h2>Competitive programming</h2>
-      <p>I started on Codeforces in the summer of 2025 out of curiosity, and it became a habit. In the 2025–26 season I competed with my team, Kabout_beloté. Each drop is a problem we solved.</p>
-      <Image class="scene" src={desk} alt="" widths={[480, 800]} sizes="(max-width: 900px) 92vw, 460px" />
+      <p class="lines">
+        <span>I started on Codeforces in the summer of 2025 out of curiosity, and it became a habit.</span>
+        <span>In the 2025–26 season I competed with my team, Kabout_beloté.</span>
+        <span>Each drop is a problem we solved.</span>
+      </p>
     </div>
     <table class="card">
       <thead><tr><th scope="col">Contest</th><th scope="col">Solved</th><th scope="col">Result</th></tr></thead>
@@ -178,9 +180,26 @@ const tools = [
         ))}
       </tbody>
     </table>
+    <figure class="card habit">
+      <div class="year" role="img" aria-label="Days with solved problems on Codeforces, October 2025 to September 2026. The busiest months are April, June and July.">
+        {[[['Oct', 2], ['Nov', 6], ['Dec', 11], ['Jan', 15], ['Feb', 19], ['Mar', 23]], [['Apr', 2], ['May', 6], ['Jun', 11], ['Jul', 15], ['Aug', 19], ['Sep', 24]]].map((months, half) => (
+          <div>
+            <div class="months">{months.map(([month, week]) => <span style={`left:${((+week * 10 + 4) / 2.6).toFixed(1)}%`}>{month}</span>)}</div>
+            <svg viewBox="0 0 260 68">
+              {[0, 1, 2, 3, 4].map((level) => <path class={`l${level}`} d={activity.flatMap((day, y) => [...day.slice(half * 26, half * 26 + 26)].map((d, x) => (d === `${level}` ? `M${x * 10} ${y * 10}h8v8h-8z` : ''))).join('')} />)}
+            </svg>
+          </div>
+        ))}
+      </div>
+      <dl>
+        <div><dt>solved on Codeforces</dt><dd>400+</dd></div>
+        <div><dt>from Oct 2025 to Sep 2026</dt><dd>333</dd></div>
+        <div><dt>days in a row</dt><dd>36</dd></div>
+      </dl>
+    </figure>
   </section>
 
-  <section id="journey" class="section wrap" data-scene="terrace" data-depth="0.12">
+  <section id="journey" class="section wrap" data-scene="cliff" data-depth="0.12">
     <h2>My whole path</h2>
     {journey.map(({ year, steps }, n) => (
       <details class="card" open={n === journey.length - 1}>
@@ -270,7 +289,6 @@ const tools = [
   .shot { position: relative; min-height: 100%; background: var(--bg); }
   .shot > :global(*) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
   @media (min-width: 901px) and (min-height: 640px) { .stack > li { position: sticky; top: calc(6rem + var(--i) * 1.1rem); } }
-  @media (min-width: 641px) and (max-width: 900px) { .scene { aspect-ratio: 21 / 9; object-fit: cover; } }
   @media (min-width: 641px) and (max-width: 1200px) { .stack > li { grid-template-columns: 1fr 1fr; } }
   .shot > :global(.whole) { object-fit: contain; object-position: center; background: #dcdddc; }
   .shot > .logo { inset: 0 14%; width: 72%; object-fit: contain; object-position: center; }
@@ -309,8 +327,10 @@ const tools = [
   .tools a { font-weight: 650; font-size: 1.2rem; }
 
   /* Contests */
-  .contests { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem var(--gap); align-items: start; }
+  .contests { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .contests h2 { margin-bottom: 1.2rem; }
+  .contests .lines { max-width: none; }
+  .lines span { display: block; }
   table { border-collapse: separate; border-spacing: 0; width: 100%; text-align: left; padding: 0.6rem 1.5rem; }
   th, td { padding: 0.8rem 0.8rem 0.8rem 0; border-top: 1px solid var(--line); }
   thead th { border: 0; font-weight: 500; color: var(--dim); }
@@ -320,7 +340,19 @@ const tools = [
   .drops { display: inline-flex; flex-wrap: wrap; gap: 0.22rem; }
   .drops i { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--hue); }
 
-  .scene { width: 100%; margin-top: 1.75rem; border-radius: 1.25rem; }
+  .habit { margin: 0; padding: clamp(1.1rem, 2.4vw, 2rem) clamp(1.25rem, 2.4vw, 2rem); }
+  .months { position: relative; height: 1.8em; font-size: clamp(0.72rem, 1.2vw, 0.95rem); line-height: 1; color: var(--dim); }
+  .months span { position: absolute; transform: translateX(-50%); }
+  @media (max-width: 374px) { .contests table { font-size: 0.88rem; padding-inline: 0.8rem; } .contests td, .contests th { padding-right: 0.5rem; } }
+  /* The two halves meet without a gap; on a phone they stack, so the squares are twice as big. */
+  .year { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 640px) { .year { grid-template-columns: 1fr; gap: 1rem; } }
+  .habit svg { display: block; width: 100%; }
+  .l0 { fill: #22313d; } .l1 { fill: #2c5a68; } .l2 { fill: #3f8798; } .l3 { fill: #62adbf; } .l4 { fill: #a5e2f0; }
+  .habit dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: clamp(1.1rem, 2.2vw, 1.75rem) 0 0; }
+  .habit dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  .habit dt { font-size: clamp(0.82rem, 1.2vw, 1rem); line-height: 1.35; color: var(--dim); }
+  .habit dd { margin: 0; font-size: clamp(1.5rem, 3vw, 2.5rem); line-height: 1.2; font-weight: 700; color: var(--hue); }
 
   /* Journey: the view first, then the list slides over it */
   #journey { padding-top: 0; }
@@ -349,7 +381,6 @@ const tools = [
     .portrait { width: 13rem; grid-row: 1; }
     .facts { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
     .facts div { flex-direction: column-reverse; align-items: start; gap: 0.1rem; border-radius: 1.25rem; padding: 0.8rem 1rem; }
-    .contests { grid-template-columns: minmax(0, 1fr); }
     .proof { grid-template-columns: 1fr 1fr; }
     details li { grid-template-columns: minmax(0, 1fr); padding-left: 1.4rem; }
     details li::before { left: 0; top: 1.15rem; }

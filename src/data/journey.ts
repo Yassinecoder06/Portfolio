@@ -76,3 +76,15 @@ export const experience = [
   { org: 'Orange Digital Center', logo, alt: 'Orange Smart CapEx logo', role: 'AI intern', when: 'Jul 2026 – Dec 2026', points: ['Worked on Smart CapEx, a platform that helps Orange Tunisia decide where to invest in its mobile network', 'Learned the telecom field beside Orange’s own teams', 'Pitched it with the team to more than 200 people and won the national final'], tags: ['Forecasting', 'Optimisation', 'AI agents', 'Docker'], href: '#smart-capex' },
   { org: 'Orange AI Hackathon', image: mentor, whole: true, alt: 'The stage screen of the Orange AI Hackathon: AI for Telecom Innovation, with the Orange Digital Center, IEEE Tunisia Section and AWS logos', role: 'AI mentor', when: '13 – 16 Dec 2026', points: ['Explained the challenge to more than 30 teams and helped them through it', 'Took part in the technical evaluation', 'The problem: link network quality, complaints and churn to decide which customers to help first', 'Teams built on AWS: data on Amazon S3, CPU and GPU machines on EC2'], tags: ['Mentoring', 'AWS', 'Amazon S3', 'Amazon EC2', 'Machine learning'] },
 ];
+
+// Codeforces activity, October 2025 to September 2026, copied from the profile page: one string per weekday from Sunday,
+// one digit per week, 0 (nothing) to 4 (most), a space for a day still to come.
+export const activity = [
+  '0040300003004000014040000003222201000202424230400340',
+  '0000400400000000000000000004310300000444442330000010',
+  '0000000103400300000000000000200140000044424000000203',
+  '0200000000000000000000000003340010000344233000000404',
+  '0210300103000000000000000004100400020044224003000404',
+  '0000200322440000000000000003440000020444422222000003',
+  '240200002404040040040040000414000002304434200000003 ',
+];

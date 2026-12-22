@@ -4,9 +4,9 @@ import Base from '../../layouts/Base.astro';
 import Line from '../../components/Line.astro';
 import { attempts } from '../../data/journey';
 import signing from '../../assets/illustrations/signepourmoi-avatar-signing.jpg';
-import neutral from '../../assets/illustrations/avatar-face-statement.jpg';
-import yn from '../../assets/illustrations/avatar-face-yes-no-question.jpg';
-import wh from '../../assets/illustrations/avatar-face-open-question.jpg';
+import neutral from '../../assets/illustrations/signepourmoi-face-statement.jpg';
+import yn from '../../assets/illustrations/signepourmoi-face-yes-no-question.jpg';
+import wh from '../../assets/illustrations/signepourmoi-face-open-question.jpg';
 
 const flow = [
   ['French', 'Typed, spoken, or read from film subtitles'],
@@ -34,7 +34,7 @@ const faces = [
   description="How we built a system that turns French into French Sign Language, signed by a 3D avatar: our own data, five failed attempts, and the model that worked."
 >
   <article>
-    <header class="top" data-scene="night" data-depth="0.05">
+    <header class="top" data-scene="tree" data-depth="0.05">
       <div class="title">
         <h1>Teaching a machine to sign</h1>
         <p class="lead">
@@ -49,7 +49,7 @@ const faces = [
       </figure>
     </header>
 
-    <section class="section" data-scene="night" data-depth="0.78">
+    <section class="section" data-scene="tree" data-depth="0.78">
       <div class="wrap split">
         <h2>Why subtitles are not enough</h2>
         <div class="text">
@@ -69,7 +69,7 @@ const faces = [
       </div>
     </section>
 
-    <section class="section" data-scene="night" data-depth="0.78">
+    <section class="section" data-scene="tree" data-depth="0.78">
       <div class="wrap split">
         <h2>First, we had to build the data</h2>
         <div class="text">
@@ -94,7 +94,7 @@ const faces = [
       </div>
     </section>
 
-    <section class="section" data-scene="court" data-depth="0.78">
+    <section class="section" data-scene="harbour" data-depth="0.78">
       <div class="wrap split">
         <div class="sticky">
           <h2>Five attempts that stopped, one that went on</h2>
@@ -104,7 +104,7 @@ const faces = [
       </div>
     </section>
 
-    <section class="section" data-scene="court" data-depth="0.78">
+    <section class="section" data-scene="harbour" data-depth="0.78">
       <div class="wrap">
         <div class="section-head">
           <h2>How a sentence becomes signing</h2>
@@ -116,7 +116,7 @@ const faces = [
       </div>
     </section>
 
-    <section class="section" data-scene="court" data-depth="0.78">
+    <section class="section" data-scene="harbour" data-depth="0.78">
       <div class="wrap split">
         <h2>Does the signing match the sentence?</h2>
         <div class="text">
@@ -136,7 +136,7 @@ const faces = [
       </div>
     </section>
 
-    <section class="section" data-scene="court" data-depth="0.78">
+    <section class="section" data-scene="harbour" data-depth="0.78">
       <div class="wrap split">
         <h2>From a skeleton to someone who signs</h2>
         <div class="text">

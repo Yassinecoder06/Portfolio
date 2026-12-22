@@ -27,9 +27,10 @@ const surface = `#version 300 es
     float shown = 1.0;
     if (spread < 1.0) {
       vec2 away = (at - origin) * vec2(aspect, 1.0);
-      float d = length(away), edge = d - spread * (length(vec2(aspect, 1.0)) + 0.25);
-      slope += away / max(d, 0.001) * sin(edge * 46.0) * exp(-abs(edge) * 11.0) * 0.32 * (1.0 - spread * 0.6);
-      shown = 1.0 - smoothstep(-0.07, 0.03, edge);
+      float d = length(away), far = length(vec2(aspect, 1.0)), edge = d - spread * (far + 0.25);
+      slope += away / max(d, 0.001) * sin(edge * 46.0) * exp(-abs(edge) * 9.0) * 0.16 * min(spread * 5.0, 1.0) * (1.0 - spread);
+      // The ring only bends the light. The pictures melt slowly, a little earlier where the ring starts.
+      shown = smoothstep(0.0, 1.0, spread * 1.4 - d / far * 0.4);
     }
     vec2 p = at - slope * 0.09;
     vec3 c = shown < 1.0 ? mix(pic(before, fitBefore, p), pic(after, fitAfter, p), shown) : pic(after, fitAfter, p);
@@ -151,7 +152,7 @@ export function createPond(canvas, first, { rain = 1500 } = {}) {
     gl.uniform1f(step.at.aspect, aspect);
     for (; clock >= 12; clock -= 12) wave();
 
-    if (spread < 1) spread = Math.min(1, spread + Math.min(gap, 50) / 1500);
+    if (spread < 1) spread = Math.min(1, spread + gap / 1600); // just before the pictures underneath finish
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.useProgram(paint.p);
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -161,7 +162,7 @@ export function createPond(canvas, first, { rain = 1500 } = {}) {
     gl.uniform2fv(paint.at.origin, origin);
     gl.uniform4fv(paint.at.fitBefore, before.fit); gl.uniform4fv(paint.at.fitAfter, after.fit);
     gl.uniform1f(paint.at.aspect, aspect);
-    gl.uniform1f(paint.at.spread, 1 - (1 - spread) ** 1.7);
+    gl.uniform1f(paint.at.spread, spread);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 

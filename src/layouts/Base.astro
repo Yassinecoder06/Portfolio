@@ -3,12 +3,14 @@ import type { ImageMetadata } from 'astro';
 import { getImage, Image } from 'astro:assets';
 import { siCodeforces, siFacebook, siGithub } from 'simple-icons';
 import '../styles/global.css';
-import night from '../assets/backgrounds/night-pond-wide.png';
-import nightTall from '../assets/backgrounds/night-pond-tall.png';
-import court from '../assets/backgrounds/courtyard-pond.png';
-import street from '../assets/backgrounds/night-street.png';
-import terrace from '../assets/backgrounds/terrace-wide.png';
-import terraceTall from '../assets/backgrounds/terrace-tall.png';
+import tree from '../assets/backgrounds/giant-tree-wide.png';
+import treeTall from '../assets/backgrounds/giant-tree-tall.png';
+import harbour from '../assets/backgrounds/harbour-wide.png';
+import harbourTall from '../assets/backgrounds/harbour-tall.png';
+import tower from '../assets/backgrounds/tower-wide.png';
+import towerTall from '../assets/backgrounds/tower-tall.png';
+import cliff from '../assets/backgrounds/cliff-wide.png';
+import cliffTall from '../assets/backgrounds/cliff-tall.png';
 import pitch from '../assets/photos/smart-capex-pitch.jpg';
 
 interface Props {
@@ -17,15 +19,15 @@ interface Props {
 }
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const share = await getImage({ src: night, format: 'jpg', width: 1200 });
+const share = await getImage({ src: tree, format: 'jpg', width: 1200 });
 // One fixed size each: the pond needs the picture's real pixel size, which srcset hides.
 const webp = async (src: ImageMetadata) => (await getImage({ src, format: 'webp', quality: 84 })).src;
-const wide = await getImage({ src: night, format: 'webp', quality: 86 });
-const tall = await getImage({ src: nightTall, format: 'webp', quality: 84 });
+const wide = await getImage({ src: tree, format: 'webp', quality: 86 });
+const tall = await getImage({ src: treeTall, format: 'webp', quality: 84 });
 const scenes = [
-  { name: 'court', src: await webp(court) },
-  { name: 'street', src: await webp(street) },
-  { name: 'terrace', src: await webp(terrace), tall: await webp(terraceTall) },
+  { name: 'harbour', src: await webp(harbour), tall: await webp(harbourTall) },
+  { name: 'tower', src: await webp(tower), tall: await webp(towerTall) },
+  { name: 'cliff', src: await webp(cliff), tall: await webp(cliffTall) },
 ];
 const person = {
   '@context': 'https://schema.org', '@type': 'Person', name: 'Yassine Jemmali', url: Astro.site,
@@ -72,26 +74,26 @@ const nav = [
     <div class="water" aria-hidden="true">
       <picture>
         <source media="(max-aspect-ratio: 4/5)" srcset={tall.src} width={tall.attributes.width} height={tall.attributes.height} />
-        <img src={wide.src} {...wide.attributes} alt="" fetchpriority="high" class="on" data-name="night" />
+        <img src={wide.src} {...wide.attributes} alt="" fetchpriority="high" class="on" data-name="tree" />
       </picture>
       {scenes.map((x) => <img alt="" data-name={x.name} data-src={x.src} data-tall={x.tall} />)}
       <canvas></canvas>
       {Array.from({ length: 12 }, (_, i) => <i style={`left:${(i * 37) % 100}%;--t:${15 + (i * 7) % 12}s;--d:-${i * 2.3}s;--s:${0.6 + ((i * 5) % 7) / 10}`} />)}
     </div>
     <header class="bar">
-      <a class="name" href="/" aria-label="Yassine Jemmali, home">YJ<i>.</i></a>
+      <a class="name" href="/" aria-label="YJ. Yassine Jemmali, home">YJ<i>.</i></a>
       <nav aria-label="Main">
         {nav.map(([label, href]) => <a href={href}>{label}</a>)}
       </nav>
     </header>
-    <a class="repo" href="https://github.com/Yassinecoder06/Portfolio" aria-label="Code of this site on GitHub" title="Code of this site on GitHub">
+    <a class="repo" href="https://github.com/Yassinecoder06/Portfolio" aria-label="Star the code of this site on GitHub" title="Star the code of this site on GitHub">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d={siGithub.path} /></svg>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1z" /></svg>
       <span>Star</span>
     </a>
     <button class="motion pause" type="button" title="Stop motion" aria-label="Stop motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M8 5v14M16 5v14" /><path class="off" d="M8 5l11 7-11 7z" /></svg></button>
     <main id="main"><slot /></main>
-    <footer id="contact" data-scene="terrace" data-depth="0.9">
+    <footer id="contact" data-scene="cliff" data-depth="0.9">
       <div class="wrap touch">
         <form>
           <h2>Let’s talk about<br /><span class="topic">{topics[0][1]}</span></h2>
@@ -102,7 +104,7 @@ const nav = [
           <label>Your name <input name="name" autocomplete="name" placeholder="Enter your name" required /></label>
           <label>Your message <textarea name="message" rows="3" placeholder={topics[0][2]} required></textarea></label>
           <button class="button" type="submit">Write the email</button>
-          <p role="status" hidden>Your mail app should open with the message ready. Nothing opened? <a target="_blank" rel="noopener">Use Gmail in the browser</a></p>
+          <p role="status" hidden>Your mail app should open with the message ready. Nothing opened? <a href="https://mail.google.com/mail/?view=cm&to=yassinejemmali45@gmail.com" target="_blank" rel="noopener">Use Gmail in the browser</a></p>
           <p class="links">
             <span>Or email me directly at <a class="mail" href="mailto:yassinejemmali45@gmail.com">yassinejemmali45@gmail.com</a></span>
             <button class="copy-mail" type="button" hidden>Copy</button>
@@ -129,7 +131,7 @@ const nav = [
   const links = [...document.querySelectorAll<HTMLAnchorElement>('nav a')];
   const picture = (name: string) => water.querySelector<HTMLImageElement>(`[data-name="${name}"]`)!;
   let pond: { show(img: HTMLImageElement): void } | undefined;
-  let scene = 'night', timer = 0;
+  let scene = 'tree', shown = 'tree', depth = '', turning = false, timer = 0;
 
   const load = async (name: string) => {
     const img = picture(name);
@@ -137,14 +139,29 @@ const nav = [
     await img.decode();
     return img;
   };
-  async function enter(part: HTMLElement) {
-    water.style.setProperty('--depth', part.dataset.depth ?? '0.7');
-    const name = scene = part.dataset.scene ?? scene;
-    const img = await load(name);
-    if (name !== scene) return; // already scrolled on
-    water.querySelector('.on')?.classList.remove('on');
-    img.classList.add('on');
-    pond?.show(img);
+  const dim = () => water.style.setProperty('--depth', depth);
+  // One picture melts into the next, and always to the end: scrolling on meanwhile only changes which one follows.
+  async function turn() {
+    if (turning) return;
+    turning = true;
+    try {
+      while (shown !== scene) {
+        const name = scene, img = await load(name);
+        if (name !== scene) continue; // already scrolled on
+        dim();
+        img.classList.add('on', 'top');
+        pond?.show(img);
+        await img.animate({ opacity: [0, 1] }, { duration: 1700, easing: 'ease-in-out' }).finished;
+        picture(shown).classList.remove('on');
+        img.classList.remove('top');
+        shown = name;
+      }
+    } finally { turning = false; dim(); }
+  }
+  function enter(part: HTMLElement) {
+    depth = part.dataset.depth ?? '0.7';
+    scene = part.dataset.scene ?? scene;
+    turn().catch((error) => console.warn('This picture did not load.', error));
     // Have the next picture ready before it is needed.
     const next = parts[parts.indexOf(part) + 1]?.dataset.scene;
     if (next) load(next);
@@ -155,7 +172,7 @@ const nav = [
     const part = entries.find((e) => e.isIntersecting)?.target as HTMLElement | undefined;
     if (!part) return;
     clearTimeout(timer);
-    timer = window.setTimeout(() => enter(part), 90);
+    timer = window.setTimeout(() => enter(part), 150);
     links.forEach((a) => (part.id && a.hash === `#${part.id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   }, { rootMargin: '-50% 0px -50% 0px' });
   parts.forEach((p) => middle.observe(p));
@@ -207,7 +224,7 @@ const nav = [
     if (!stars) return;
     repo.querySelector('span')!.textContent = stars;
     repo.classList.add('counted');
-    repo.ariaLabel = repo.title = `Code of this site on GitHub, ${stars} ${stars === 1 ? 'star' : 'stars'}`;
+    repo.ariaLabel = repo.title = `${stars} ${stars === 1 ? 'star' : 'stars'} for the code of this site on GitHub`;
   }).catch(() => {});
 
   // Kept for the visit, so the next page stays still too.
@@ -228,22 +245,24 @@ const nav = [
 <style>
   .water { position: fixed; inset: 0; z-index: -1; height: 100vh; height: 100lvh; --depth: 0.05; }
   .water img, .water canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .water img { z-index: -2; }
+  .water img.top { z-index: -1; }
   .water img:not(.on) { visibility: hidden; }
-  .water [data-name='terrace'] { object-position: 72% 50%; }
+  .water [data-name='cliff'] { object-position: 72% 50%; }
   .water canvas { object-fit: fill; opacity: 0; transition: opacity 0.6s; }
   .water canvas.ready { opacity: 1; }
-  .water::after { content: ''; position: absolute; inset: 0; background: var(--bg); opacity: var(--depth); transition: opacity 0.9s; }
+  .water::after { content: ''; position: absolute; inset: 0; background: var(--bg); opacity: var(--depth); transition: opacity 1.7s ease-in-out; }
   .water::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgb(13 20 27 / 0.72), transparent 62%); }
   :global(.still) .water canvas { display: none; }
   /* Jasmine petals falling on the pond, fainter where there is text to read. */
-  .water i { position: absolute; z-index: 2; top: -3%; width: 0.8rem; height: 0.55rem; border-radius: 100% 0 100% 20%; background: #dcecf0; scale: var(--s); opacity: calc(0.45 - 0.42 * var(--depth)); transition: opacity 0.9s; animation: petal var(--t) var(--d) linear infinite; }
+  .water i { position: absolute; z-index: 2; top: -3%; width: 0.8rem; height: 0.55rem; border-radius: 100% 0 100% 20%; background: #dcecf0; scale: var(--s); opacity: calc(0.45 - 0.42 * var(--depth)); transition: opacity 1.7s ease-in-out; animation: petal var(--t) var(--d) linear infinite; }
   @keyframes petal {
     25% { transform: translate(5vw, 26vh) rotate(130deg) rotateX(50deg); }
     50% { transform: translate(1vw, 53vh) rotate(210deg) rotateX(-20deg); }
     75% { transform: translate(7vw, 80vh) rotate(330deg) rotateX(60deg); }
     100% { transform: translate(4vw, 108vh) rotate(480deg); }
   }
-  @media (prefers-reduced-motion: reduce) { .water i { display: none; } .motion.motion { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .water::after { transition: opacity 1.7s ease-in-out !important; } .water i { display: none; } .motion.motion { display: none; } }
   main { overflow-x: clip; }
   .bar {
     position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; justify-content: space-between;
