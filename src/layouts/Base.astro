@@ -1,6 +1,7 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { getImage, Image } from 'astro:assets';
+import Analytics from '@vercel/analytics/astro';
 import { siCodeforces, siFacebook, siGithub } from 'simple-icons';
 import '../styles/global.css';
 import tree from '../assets/backgrounds/giant-tree-wide.png';
@@ -123,6 +124,7 @@ const nav = [
       </div>
       <p class="wrap end"><span>© 2026 Yassine Jemmali</span><a href="/Yassine_Jemmali_CV.pdf" download>Get my CV</a><button class="motion" type="button">Stop motion</button><a href="#top">Back to top</a></p>
     </footer>
+    <Analytics />
   </body>
 </html>
 
